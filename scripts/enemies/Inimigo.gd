@@ -26,6 +26,7 @@ var vida: int
 var reimu: CharacterBody2D
 var inimigo_morto: bool = false
 
+signal morreu
 
 func _ready() -> void:
 	vida = vida_maxima
@@ -84,7 +85,6 @@ func definir_hitbox_ativa(ativa: bool) -> void:
 func desativar_hitbox() -> void:
 	definir_hitbox_ativa(false)
 
-
 ## Acerta Reimu uma única vez por ataque. Limpe a lista no início de cada golpe.
 func acertar_reimu(area: Area2D, alvos_atingidos: Array[Node]) -> void:
 	if inimigo_morto or not area.is_in_group("player_hurtbox"):
@@ -101,7 +101,6 @@ func acertar_reimu(area: Area2D, alvos_atingidos: Array[Node]) -> void:
 ## contínua de sobreposição.
 func ao_acertar_hitbox(area: Area2D, alvos_atingidos: Array[Node]) -> void:
 	acertar_reimu(area, alvos_atingidos)
-
 
 ## Recebe golpes da hitbox de Reimu, incluindo o fallback para atacantes sem
 ## registrar_acerto().
@@ -144,6 +143,7 @@ func morrer() -> void:
 		return
 	inimigo_morto = true
 	_desativar_areas_de_combate()
+	morreu.emit()
 	if hurtbox:
 		hurtbox.set_deferred("monitoring", false)
 		hurtbox.set_deferred("monitorable", false)

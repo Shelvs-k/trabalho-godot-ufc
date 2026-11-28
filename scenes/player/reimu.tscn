@@ -563,7 +563,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2h6xt"]
-size = Vector2(98, 167)
+size = Vector2(195, 167)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epot7"]
 size = Vector2(74, 150)
@@ -593,7 +593,7 @@ collision_layer = 3
 collision_mask = 5
 
 [node name="Colisão" type="CollisionShape2D" parent="Hitbox" unique_id=1585334119]
-position = Vector2(102, -4)
+position = Vector2(53.5, -4)
 shape = SubResource("RectangleShape2D_2h6xt")
 debug_color = Color(0.9822903, 0, 0.3676981, 0.41960785)
 

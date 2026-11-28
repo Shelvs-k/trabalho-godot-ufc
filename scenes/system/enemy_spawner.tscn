@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://drjd0b3g8ih6"]
+
+[ext_resource type="Script" uid="uid://gvkfpw7yvh4q" path="res://scripts/systems/EnemySpawner.gd" id="1_7nefe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(120, 162)
+
+[node name="Enemy Spawner" type="Node2D" unique_id=372636243]
+script = ExtResource("1_7nefe")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1960241319]
+rect = Rect2(-60, -135, 120, 270)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=144934574]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2095106813]
+shape = SubResource("RectangleShape2D_mti6b")
+disabled = true
+debug_color = Color(0.6016737, 0.36871433, 1, 0.41960785)
