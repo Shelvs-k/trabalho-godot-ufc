@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://gvkfpw7yvh4q" path="res://scripts/systems/EnemySpawner.gd" id="1_7nefe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
-size = Vector2(120, 162)
+size = Vector2(176, 162)
 
 [node name="Enemy Spawner" type="Node2D" unique_id=372636243]
 script = ExtResource("1_7nefe")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1960241319]
-rect = Rect2(-60, -135, 120, 270)
+rect = Rect2(-91, -135, 182, 270)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=144934574]
 monitoring = false

@@ -8,6 +8,18 @@ signal vida_atualizada(vida_atual: int, vida_maxima: int)
 @onready var hitbox_shape: CollisionShape2D = $Hitbox/Colisão
 @onready var alerta_vida_baixa: AudioStreamPlayer = $AlertaVidaBaixa
 @onready var timer_alerta_vida_baixa: Timer = $TimerAlertaVidaBaixa
+@onready var camera_jogador: Camera2D = $Camera2D
+
+const SONS_ATAQUE: Array[AudioStream] = [
+	preload("res://audio/SFX/attack0-sfx.mp3"),
+	preload("res://audio/SFX/attack1-sfx.mp3"),
+	preload("res://audio/SFX/attack2-sfx.mp3")
+]
+const SONS_DANO: Array[AudioStream] = [
+	preload("res://audio/SFX/damage0-sfx.mp3"),
+	preload("res://audio/SFX/damage1-sfx.mp3")
+]
+var jogador_sfx: AudioStreamPlayer
 
 # Movimento
 @export_group("Movimento")
@@ -17,6 +29,11 @@ signal vida_atualizada(vida_atual: int, vida_maxima: int)
 @export_range(0.1, 1.0, 0.05) var jump_release_velocity_ratio: float = 0.5
 @export_range(0.0, 0.5, 0.01) var tempo_coyote: float = 0.12
 @export var dash_brake_rate: float = 2000.0
+
+@export_group("Resgate aéreo")
+@export var margem_resgate_inferior: float = 150.0
+@export var duracao_resgate_aereo: float = 3.0
+@export var impulso_vertical_resgate: float = 450.0
 
 # Vida
 @export_group("Vida")
@@ -74,10 +91,17 @@ var tempo_coyote_restante: float = 0.0
 var combo_pendente: bool = false
 var alvos_atingidos: Array[Node] = []
 var tempo_limite_acao: float = 0.0
+var resgate_aereo_ativo: bool = false
+var tempo_resgate_aereo: float = 0.0
+var resgate_aereo_disponivel: bool = true
+var invulneravel_antes_resgate: bool = false
+var tempo_invulneravel_antes_resgate: float = 0.0
 
 
 func _ready() -> void:
 	vida = vida_maxima
+	jogador_sfx = AudioStreamPlayer.new()
+	add_child(jogador_sfx)
 	timer_alerta_vida_baixa.wait_time = 1.0
 	timer_alerta_vida_baixa.timeout.connect(_tocar_alerta_vida_baixa)
 
@@ -101,6 +125,7 @@ func _physics_process(delta: float) -> void:
 	var currentAnim: String
 	var direction = Input.get_axis("left", "right")
 	var correndo = Input.is_action_pressed("run") and direction != 0
+	_atualizar_resgate_aereo(delta)
 	_atualizar_watchdog_acao(delta)
 	if not is_on_floor() and correndo_frame_anterior and not correndo:
 		freando_no_ar = true
@@ -114,7 +139,7 @@ func _physics_process(delta: float) -> void:
 		tempo_coyote_restante = maxf(tempo_coyote_restante - delta, 0.0)
 
 	# Invulnerabilidade
-	if invulneravel:
+	if invulneravel and not resgate_aereo_ativo:
 		tempo_invulneravel -= delta
 
 		if tempo_invulneravel <= 0:
@@ -122,7 +147,7 @@ func _physics_process(delta: float) -> void:
 			tempo_invulneravel = 0.0
 
 	# Entrada de ataque
-	if Input.is_action_just_pressed("attack"):
+	if not resgate_aereo_ativo and Input.is_action_just_pressed("attack"):
 		if estadoAnimacao in [EstadoAnim.ATTACK_01, EstadoAnim.ATTACK_02]:
 			combo_pendente = true
 
@@ -141,6 +166,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				estadoAnimacao = EstadoAnim.ATTACK_AIR
 				_armar_watchdog_acao("attack_air")
+			_tocar_som_variado(SONS_ATAQUE)
 			alvos_atingidos.clear()
 
 	# Estados de ação
@@ -170,7 +196,10 @@ func _physics_process(delta: float) -> void:
 			estadoAnimacao = EstadoAnim.DASH_S
 
 	# Movimento horizontal
-	if recebendo_hit:
+	if resgate_aereo_ativo:
+		velocity.x = -direction * speed
+		velocity.y = -impulso_vertical_resgate
+	elif recebendo_hit:
 		velocity.x = move_toward(
 			velocity.x,
 			0.0,
@@ -210,13 +239,13 @@ func _physics_process(delta: float) -> void:
 		_atualizar_orientacao_hitbox()
 
 	# Gravidade
-	if not is_on_floor():
+	if not is_on_floor() and not resgate_aereo_ativo:
 		velocity += get_gravity() * delta
 	elif velocity.y > 0:
 		velocity.y = 0
 
 	# Pulo
-	if not atacando and not recebendo_hit:
+	if not resgate_aereo_ativo and not atacando and not recebendo_hit:
 		if Input.is_action_just_pressed("jump") and (
 			is_on_floor() or tempo_coyote_restante > 0.0
 		):
@@ -224,14 +253,15 @@ func _physics_process(delta: float) -> void:
 			tempo_coyote_restante = 0.0
 			estadoAnimacao = EstadoAnim.JUMP_S
 
-	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+	if not resgate_aereo_ativo and Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= jump_release_velocity_ratio
 
 	move_and_slide()
 	_verificar_alvos_atingidos()
+	_verificar_inicio_resgate_aereo()
 
 	# Atualização dos estados de movimento
-	if not atacando and not recebendo_hit:
+	if not resgate_aereo_ativo and not atacando and not recebendo_hit:
 		if not is_on_floor():
 			var estados_chao = [
 				EstadoAnim.IDLE,
@@ -326,12 +356,16 @@ func _physics_process(delta: float) -> void:
 
 # Recebe dano de inimigos
 func receber_dano(dano: int, origem: Vector2) -> bool:
-	if invulneravel or vida <= 0:
+	if invulneravel or resgate_aereo_ativo or vida <= 0:
 		return false
 
+	_tocar_som_variado(SONS_DANO)
 	vida = maxi(0, vida - dano)
 	vida_atualizada.emit(vida, vida_maxima)
 	_atualizar_alerta_vida_baixa()
+
+	if vida <= 0:
+		GameManager.perder_vida()
 
 	invulneravel = true
 	tempo_invulneravel = tempo_invulnerabilidade
@@ -355,6 +389,46 @@ func receber_dano(dano: int, origem: Vector2) -> bool:
 	return true
 
 
+func _limite_inferior_resgate() -> float:
+	return float(camera_jogador.limit_bottom) + margem_resgate_inferior
+
+
+func _verificar_inicio_resgate_aereo() -> void:
+	if resgate_aereo_ativo:
+		return
+	if is_on_floor() or global_position.y <= _limite_inferior_resgate():
+		resgate_aereo_disponivel = true
+		return
+	if not resgate_aereo_disponivel:
+		return
+
+	resgate_aereo_ativo = true
+	resgate_aereo_disponivel = false
+	tempo_resgate_aereo = duracao_resgate_aereo
+	invulneravel_antes_resgate = invulneravel
+	tempo_invulneravel_antes_resgate = tempo_invulneravel
+	invulneravel = true
+	combo_pendente = false
+	tempo_limite_acao = 0.0
+	estadoAnimacao = EstadoAnim.FALLING
+	_desativar_hitbox()
+
+
+func _atualizar_resgate_aereo(delta: float) -> void:
+	if not resgate_aereo_ativo:
+		return
+	if is_on_floor() or global_position.y <= _limite_inferior_resgate():
+		resgate_aereo_disponivel = true
+	tempo_resgate_aereo -= delta
+	if tempo_resgate_aereo > 0.0:
+		return
+
+	resgate_aereo_ativo = false
+	tempo_resgate_aereo = 0.0
+	invulneravel = invulneravel_antes_resgate
+	tempo_invulneravel = tempo_invulneravel_antes_resgate
+
+
 func _atualizar_alerta_vida_baixa() -> void:
 	var vida_baixa = vida * 100 <= vida_maxima * 20
 	if vida_baixa and timer_alerta_vida_baixa.is_stopped():
@@ -367,6 +441,14 @@ func _atualizar_alerta_vida_baixa() -> void:
 
 func _tocar_alerta_vida_baixa() -> void:
 	alerta_vida_baixa.play()
+
+
+func _tocar_som_variado(sons: Array[AudioStream]) -> void:
+	if sons.is_empty():
+		return
+	jogador_sfx.stream = sons.pick_random()
+	jogador_sfx.volume_db = -5
+	jogador_sfx.play()
 
 
 # Atualiza a orientação da hitbox
@@ -519,6 +601,7 @@ func _on_sprite_animation_finished() -> void:
 					alvos_atingidos.clear()
 					estadoAnimacao = EstadoAnim.ATTACK_02
 					_armar_watchdog_acao("attack_02")
+					_tocar_som_variado(SONS_ATAQUE)
 				else:
 					_finalizar_acao()
 
@@ -529,6 +612,7 @@ func _on_sprite_animation_finished() -> void:
 					alvos_atingidos.clear()
 					estadoAnimacao = EstadoAnim.ATTACK_03
 					_armar_watchdog_acao("attack_03")
+					_tocar_som_variado(SONS_ATAQUE)
 				else:
 					_finalizar_acao()
 
@@ -582,6 +666,7 @@ func _atualizar_watchdog_acao(delta: float) -> void:
 				alvos_atingidos.clear()
 				estadoAnimacao = EstadoAnim.ATTACK_02
 				_armar_watchdog_acao("attack_02")
+				_tocar_som_variado(SONS_ATAQUE)
 			else:
 				_finalizar_acao()
 		EstadoAnim.ATTACK_02:
@@ -590,6 +675,7 @@ func _atualizar_watchdog_acao(delta: float) -> void:
 				alvos_atingidos.clear()
 				estadoAnimacao = EstadoAnim.ATTACK_03
 				_armar_watchdog_acao("attack_03")
+				_tocar_som_variado(SONS_ATAQUE)
 			else:
 				_finalizar_acao()
 		EstadoAnim.ATTACK_03, EstadoAnim.ATTACK_AIR, EstadoAnim.HIT:

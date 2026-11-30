@@ -1,6 +1,11 @@
 extends CharacterBody2D
 class_name Inimigo
 
+const SONS_DANO: Array[AudioStream] = [
+	preload("res://audio/SFX/damage0-sfx.mp3"),
+	preload("res://audio/SFX/damage1-sfx.mp3")
+]
+
 ## Funcionalidade comum para inimigos controlados pela IA.
 ## Os scripts específicos continuam responsáveis por decidir quando chamar
 ## movimento, gravidade, atualização de hitbox e animações.
@@ -15,6 +20,9 @@ class_name Inimigo
 @export_group("Detecção")
 @export var distancia_deteccao: float = 500.0
 
+@export_group("Limites do mapa")
+@export var margem_queda_mapa: float = 150.0
+
 @onready var sprite: AnimatedSprite2D = get_node_or_null("Sprite") as AnimatedSprite2D
 @onready var hurtbox: Area2D = get_node_or_null("Hurtbox") as Area2D
 @onready var hitbox: Area2D = get_node_or_null("Hitbox") as Area2D
@@ -25,11 +33,14 @@ class_name Inimigo
 var vida: int
 var reimu: CharacterBody2D
 var inimigo_morto: bool = false
+var jogador_sfx: AudioStreamPlayer
 
 signal morreu
 
 func _ready() -> void:
 	vida = vida_maxima
+	jogador_sfx = AudioStreamPlayer.new()
+	add_child(jogador_sfx)
 	add_to_group("enemies")
 	reimu = get_tree().get_first_node_in_group("player") as CharacterBody2D
 
@@ -43,8 +54,24 @@ func _ready() -> void:
 
 ## Aplica gravidade ao inimigo. Chame no _physics_process da classe derivada.
 func aplicar_gravidade(delta: float) -> void:
+	if inimigo_morto:
+		return
+	if _caiu_do_mapa():
+		morrer()
+		return
 	if not is_on_floor():
 		velocity.y += gravidade * delta
+
+
+func _caiu_do_mapa() -> bool:
+	if not is_instance_valid(reimu):
+		reimu = get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if not is_instance_valid(reimu):
+		return false
+	var camera := reimu.get_node_or_null("Camera2D") as Camera2D
+	if not is_instance_valid(camera):
+		return false
+	return global_position.y > float(camera.limit_bottom) + margem_queda_mapa
 
 
 ## Retorna a direção horizontal e a distância até Reimu, atualizando a
@@ -123,6 +150,7 @@ func _ao_area_entrar_na_hurtbox(area: Area2D) -> void:
 func receber_dano(valor: int, origem: Vector2) -> void:
 	if inimigo_morto or valor <= 0:
 		return
+	_tocar_som_dano()
 	vida = maxi(0, vida - valor)
 	if vida == 0:
 		morrer()
@@ -136,6 +164,12 @@ func receber_dano(valor: int, origem: Vector2) -> void:
 	velocity.y = -knockback_vertical
 	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("hurt"):
 		sprite.play("hurt")
+
+
+func _tocar_som_dano() -> void:
+	jogador_sfx.stream = SONS_DANO.pick_random()
+	jogador_sfx.volume_db = -5
+	jogador_sfx.play()
 
 
 func morrer() -> void:

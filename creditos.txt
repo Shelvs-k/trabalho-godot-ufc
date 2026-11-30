@@ -5,6 +5,9 @@ Feito por - ZUN
 Feito por - Shelvs (Bolivar)
 Scripts - Codex
 BGM - ZUN
+SFX:
+	Ataques e dano - Touhou Kobuto V
+	Itens, Powerup, Menu e Coleta - Touhou Project
 
 # Sprites
 Reimu - Twilight Frontier
