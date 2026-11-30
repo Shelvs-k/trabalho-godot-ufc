@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://bp40jae0ydqp2" path="res://sprites/environment/Parallax/Stage 1/Sunset/Foreground.png" id="10_hq2km"]
 [ext_resource type="AudioStream" uid="uid://dg1l2lkomliko" path="res://audio/BGM/Stage 1/The World is Made In an Adorable Way.mp3" id="18_pm110"]
 [ext_resource type="PackedScene" uid="uid://drjd0b3g8ih6" path="res://scenes/system/enemy_spawner.tscn" id="19_pv4qf"]
+[ext_resource type="PackedScene" uid="uid://cmgt10ljge8ka" path="res://scenes/system/checkpoint.tscn" id="20_xuap2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omirp"]
 texture = ExtResource("2_ti0he")
@@ -639,3 +640,23 @@ shape = SubResource("RectangleShape2D_4kxuq")
 stream = ExtResource("18_pm110")
 autoplay = true
 parameters/looping = false
+
+[node name="Ckeckpoints" type="Node2D" parent="." unique_id=1019795533]
+
+[node name="Checkpoint" parent="Ckeckpoints" unique_id=2065487430 instance=ExtResource("20_xuap2")]
+position = Vector2(17720, 437)
+
+[node name="Checkpoint2" parent="Ckeckpoints" unique_id=1162440861 instance=ExtResource("20_xuap2")]
+position = Vector2(17599, -1361)
+
+[node name="Checkpoint3" parent="Ckeckpoints" unique_id=2009402107 instance=ExtResource("20_xuap2")]
+position = Vector2(31713, -357)
+
+[node name="Checkpoint4" parent="Ckeckpoints" unique_id=2126724288 instance=ExtResource("20_xuap2")]
+position = Vector2(33994, -2891)
+
+[node name="Checkpoint5" parent="Ckeckpoints" unique_id=17918169 instance=ExtResource("20_xuap2")]
+position = Vector2(45659, -87)
+
+[node name="Checkpoint6" parent="Ckeckpoints" unique_id=347324469 instance=ExtResource("20_xuap2")]
+position = Vector2(44652, -2008)

@@ -4,7 +4,9 @@ Feito por - ZUN
 # Jogo
 Feito por - Shelvs (Bolivar)
 Scripts - Codex
-BGM - ZUN
+BGM:
+	The World is Made in an Adorable Way - Touhou 19
+	Game Over - Touhou 10 Player Score Theme [Recreation] - Artiflex
 SFX:
 	Ataques e dano - Touhou Kobuto V
 	Itens, Powerup, Menu e Coleta - Touhou Project
@@ -15,3 +17,4 @@ HUD - BDragon1727
 Monstros - MonoPixelArt
 Tilemaps - Sandstorm
 Parallax - kayillustrations
+Tela de Game Over - ChatGPT

@@ -19,6 +19,7 @@ const SONS_DANO: Array[AudioStream] = [
 	preload("res://audio/SFX/damage0-sfx.mp3"),
 	preload("res://audio/SFX/damage1-sfx.mp3")
 ]
+const SOM_MORTE: AudioStream = preload("res://audio/SFX/death-sfx.mp3")
 var jogador_sfx: AudioStreamPlayer
 
 # Movimento
@@ -96,6 +97,8 @@ var tempo_resgate_aereo: float = 0.0
 var resgate_aereo_disponivel: bool = true
 var invulneravel_antes_resgate: bool = false
 var tempo_invulneravel_antes_resgate: float = 0.0
+var morte_em_progresso: bool = false
+var tween_piscada: Tween
 
 
 func _ready() -> void:
@@ -104,6 +107,9 @@ func _ready() -> void:
 	add_child(jogador_sfx)
 	timer_alerta_vida_baixa.wait_time = 1.0
 	timer_alerta_vida_baixa.timeout.connect(_tocar_alerta_vida_baixa)
+	GameManager.vida_perdida.connect(_ao_perder_vida)
+	GameManager.game_over.connect(_ao_game_over)
+	GameManager.registrar_ponto_inicial(global_position)
 
 	hitbox_offset_editor = hitbox_shape.position
 
@@ -122,6 +128,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if morte_em_progresso:
+		velocity = Vector2.ZERO
+		return
+
 	var currentAnim: String
 	var direction = Input.get_axis("left", "right")
 	var correndo = Input.is_action_pressed("run") and direction != 0
@@ -356,7 +366,7 @@ func _physics_process(delta: float) -> void:
 
 # Recebe dano de inimigos
 func receber_dano(dano: int, origem: Vector2) -> bool:
-	if invulneravel or resgate_aereo_ativo or vida <= 0:
+	if morte_em_progresso or invulneravel or resgate_aereo_ativo or vida <= 0:
 		return false
 
 	_tocar_som_variado(SONS_DANO)
@@ -366,6 +376,7 @@ func receber_dano(dano: int, origem: Vector2) -> bool:
 
 	if vida <= 0:
 		GameManager.perder_vida()
+		return true
 
 	invulneravel = true
 	tempo_invulneravel = tempo_invulnerabilidade
@@ -430,7 +441,7 @@ func _atualizar_resgate_aereo(delta: float) -> void:
 
 
 func _atualizar_alerta_vida_baixa() -> void:
-	var vida_baixa = vida * 100 <= vida_maxima * 20
+	var vida_baixa = vida * 100 <= vida_maxima * 20 and vida > 0
 	if vida_baixa and timer_alerta_vida_baixa.is_stopped():
 		_tocar_alerta_vida_baixa()
 		timer_alerta_vida_baixa.start()
@@ -680,3 +691,49 @@ func _atualizar_watchdog_acao(delta: float) -> void:
 				_finalizar_acao()
 		EstadoAnim.ATTACK_03, EstadoAnim.ATTACK_AIR, EstadoAnim.HIT:
 			_finalizar_acao()
+
+func _ao_perder_vida() -> void:
+	if morte_em_progresso:
+		return
+	morte_em_progresso = true
+	velocity = Vector2.ZERO
+	combo_pendente = false
+	tempo_limite_acao = 0.0
+	tempo_resgate_aereo = 0.0
+	resgate_aereo_ativo = false
+	resgate_aereo_disponivel = false
+	invulneravel = true
+	freando_dash = false
+	freando_no_ar = false
+	alvos_atingidos.clear()
+	_desativar_hitbox()
+	timer_alerta_vida_baixa.stop()
+	alerta_vida_baixa.stop()
+	jogador_sfx.stream = SOM_MORTE
+	jogador_sfx.play()
+	animReimu.stop()
+	modulate.a = 0.0
+	await get_tree().create_timer(1.5).timeout
+	global_position = GameManager.obter_ponto_respawn()
+	velocity = Vector2.ZERO
+	vida = vida_maxima
+	vida_atualizada.emit(vida, vida_maxima)
+	_atualizar_alerta_vida_baixa()
+	morte_em_progresso = false
+	invulneravel = true
+	tempo_invulneravel = 2.0
+	estadoAnimacao = EstadoAnim.IDLE
+	modulate.a = 1.0
+	tween_piscada = create_tween().set_loops()
+	tween_piscada.tween_property(self, "modulate:a", 0.4, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween_piscada.tween_property(self, "modulate:a", 1.0, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await get_tree().create_timer(2.0).timeout
+	if is_instance_valid(tween_piscada):
+		tween_piscada.kill()
+	tween_piscada = null
+	modulate.a = 1.0
+	invulneravel = false
+	tempo_invulneravel = 0.0
+
+func _ao_game_over() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/game_over.tscn")
