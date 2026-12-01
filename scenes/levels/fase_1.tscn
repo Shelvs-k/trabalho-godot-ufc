@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://4kd3chvn5lgr"]
 
 [ext_resource type="PackedScene" uid="uid://c8lea5njsc8ty" path="res://scenes/player/reimu.tscn" id="1_1ocf6"]
+[ext_resource type="Script" uid="uid://djmun1wo6yx6d" path="res://scripts/levels/fase_1.gd" id="1_5teiu"]
 [ext_resource type="Texture2D" uid="uid://cq0dwpqs6jjv2" path="res://sprites/environment/Parallax/Stage 1/Sunset/1.png" id="2_7wwkh"]
 [ext_resource type="Texture2D" uid="uid://bi5c1aqjn1ovm" path="res://sprites/environment/Parallax/Stage 1/Sunset/Background.png" id="2_omirp"]
 [ext_resource type="Texture2D" uid="uid://byuiugl03r6ho" path="res://sprites/environment/Tilemaps/Stage 1/tileset/tileset16x16.png" id="2_ti0he"]
@@ -236,6 +237,7 @@ sources/0 = SubResource("TileSetAtlasSource_omirp")
 size = Vector2(127, 1206.5)
 
 [node name="Fase 1" type="Node2D" unique_id=2078015824]
+script = ExtResource("1_5teiu")
 
 [node name="Parallax" type="Node2D" parent="." unique_id=775348022]
 
