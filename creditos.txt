@@ -7,7 +7,7 @@ Scripts - Codex
 BGM:
 	The World is Made in an Adorable Way - Touhou 19
 	Game Over - Touhou 10 Player Score Theme [Recreation] - Artiflex
-	Reverse Ideology - Touhou 14 [Recreation] - Artiflex
+	Reverse Ideology [Recreation] (de Touhou 14) - Artiflex
 SFX:
 	Ataques e dano - Touhou Kobuto V
 	Itens, Powerup, Menu e Coleta - Touhou Project
