@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cwocdlcuval5d" path="res://sprites/environment/Game Over/gameover_screen.png" id="1_60xr3"]
 [ext_resource type="AudioStream" uid="uid://6a6i44w4y8s1" path="res://audio/BGM/GameOver/[Touhou 10] Player's Score (Recreation) - Artifex.mp3" id="2_fu4wh"]
+[ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="3_script"]
 
 [node name="GameOver" type="Control" unique_id=173866592]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("3_script")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1448027770]
 texture_filter = 1
@@ -19,9 +21,34 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_60xr3")
 expand_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=835454621]
 stream = ExtResource("2_fu4wh")
 autoplay = true
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.78
+anchor_right = 0.5
+anchor_bottom = 0.78
+offset_left = -180.0
+offset_top = 0.0
+offset_right = 180.0
+offset_bottom = 150.0
+grow_horizontal = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="Continuar" type="Button" parent="Botoes"]
+custom_minimum_size = Vector2(360, 60)
+layout_mode = 2
+text = "CONTINUAR"
+
+[node name="NovoJogo" type="Button" parent="Botoes"]
+custom_minimum_size = Vector2(360, 60)
+layout_mode = 2
+text = "NOVO JOGO"

@@ -357,7 +357,7 @@ tile_map_data = PackedByteArray("AAAZABAAAAADAAIAAAAZAA8AAAADAAEAAAAZAA4AAAADAAE
 tile_set = SubResource("TileSet_puiwa")
 
 [node name="Reimu" parent="." unique_id=1559367311 instance=ExtResource("1_1ocf6")]
-position = Vector2(51637, 576)
+position = Vector2(630, 571)
 collision_layer = 2
 speed = 400.0
 
@@ -676,3 +676,6 @@ position = Vector2(58433, -322)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Parede Invisível2" unique_id=431160643]
 position = Vector2(-646, 428)
 shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Checkpoint2" parent="." unique_id=435440914 instance=ExtResource("20_xuap2")]
+position = Vector2(2152, 710)

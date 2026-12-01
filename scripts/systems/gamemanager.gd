@@ -80,6 +80,47 @@ func obter_ponto_respawn() -> Vector2:
 		return ultimo_checkpoint
 	return ponto_inicial
 
+# Prepara uma nova tentativa, preservando a pontuação.
+func preparar_continuacao() -> void:
+	vidas = VIDAS_INICIAIS
+	bombas = BOMBAS_INICIAIS
+
+	# A próxima vida extra continua respeitando a pontuação atual.
+	proxima_vida_extra = (
+		(pontuacao / PONTOS_POR_VIDA) + 1
+	) * PONTOS_POR_VIDA
+
+	# Remove o checkpoint da tentativa anterior.
+	ultimo_checkpoint = Vector2.ZERO
+	checkpoint_ativado = false
+	ponto_inicial = Vector2.ZERO
+	ponto_inicial_registrado = false
+
+	silenciar_som_pontuacao = false
+	silenciar_sons_inimigos = false
+
+	vidas_alteradas.emit(vidas)
+	bombas_alteradas.emit(bombas)
+
+
+# Inicia uma partida completamente nova.
+func reiniciar_jogo() -> void:
+	pontuacao = 0
+	vidas = VIDAS_INICIAIS
+	bombas = BOMBAS_INICIAIS
+	proxima_vida_extra = PONTOS_POR_VIDA
+
+	ultimo_checkpoint = Vector2.ZERO
+	checkpoint_ativado = false
+	ponto_inicial = Vector2.ZERO
+	ponto_inicial_registrado = false
+
+	silenciar_som_pontuacao = false
+	silenciar_sons_inimigos = false
+
+	pontuacao_alterada.emit(pontuacao)
+	vidas_alteradas.emit(vidas)
+	bombas_alteradas.emit(bombas)
 
 func _tocar_som(som: AudioStream) -> void:
 	var jogador_sfx := AudioStreamPlayer.new()
