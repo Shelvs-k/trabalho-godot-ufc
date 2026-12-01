@@ -440,12 +440,12 @@ scale = Vector2(2.5, 2.5)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_44vgj")
-pontos_por_morte = 300
 velocidade = 200.0
 distancia_ataque = 120.0
-vida_maxima = 5
 frames_attack_01 = Array[int]([5, 6, 7])
 frames_attack_02 = Array[int]([3, 4, 5])
+vida_maxima = 5
+pontos_por_morte = 300
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1644354511]
 texture_filter = 1

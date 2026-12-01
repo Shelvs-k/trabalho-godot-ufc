@@ -7,6 +7,7 @@ Scripts - Codex
 BGM:
 	The World is Made in an Adorable Way - Touhou 19
 	Game Over - Touhou 10 Player Score Theme [Recreation] - Artiflex
+	Reverse Ideology - Touhou 14 [Recreation] - Artiflex
 SFX:
 	Ataques e dano - Touhou Kobuto V
 	Itens, Powerup, Menu e Coleta - Touhou Project
@@ -15,6 +16,7 @@ SFX:
 Reimu - Twilight Frontier
 HUD - BDragon1727
 Monstros - MonoPixelArt
+Esqueleto Gigante - Jesse Munguia
 Tilemaps - Sandstorm
 Parallax - kayillustrations
 Tela de Game Over - ChatGPT

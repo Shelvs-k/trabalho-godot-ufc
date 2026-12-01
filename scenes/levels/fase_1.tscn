@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://dg1l2lkomliko" path="res://audio/BGM/Stage 1/The World is Made In an Adorable Way.mp3" id="18_pm110"]
 [ext_resource type="PackedScene" uid="uid://drjd0b3g8ih6" path="res://scenes/system/enemy_spawner.tscn" id="19_pv4qf"]
 [ext_resource type="PackedScene" uid="uid://cmgt10ljge8ka" path="res://scenes/system/checkpoint.tscn" id="20_xuap2"]
+[ext_resource type="PackedScene" uid="uid://c7hd1rdygadw8" path="res://scenes/enemies/giant_skeleton.tscn" id="21_hq2km"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omirp"]
 texture = ExtResource("2_ti0he")
@@ -354,7 +355,7 @@ tile_map_data = PackedByteArray("AAAZABAAAAADAAIAAAAZAA8AAAADAAEAAAAZAA4AAAADAAE
 tile_set = SubResource("TileSet_puiwa")
 
 [node name="Reimu" parent="." unique_id=1559367311 instance=ExtResource("1_1ocf6")]
-position = Vector2(947, 515)
+position = Vector2(51637, 576)
 collision_layer = 2
 speed = 400.0
 
@@ -660,3 +661,16 @@ position = Vector2(45659, -87)
 
 [node name="Checkpoint6" parent="Ckeckpoints" unique_id=347324469 instance=ExtResource("20_xuap2")]
 position = Vector2(44652, -2008)
+
+[node name="Checkpoint" parent="." unique_id=662453825 instance=ExtResource("20_xuap2")]
+position = Vector2(52791, 646)
+
+[node name="Giant Skeleton" parent="." unique_id=1452633362 instance=ExtResource("21_hq2km")]
+position = Vector2(56358.004, 161)
+
+[node name="Parede Invisível2" type="StaticBody2D" parent="." unique_id=500129625]
+position = Vector2(58433, -322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parede Invisível2" unique_id=431160643]
+position = Vector2(-646, 428)
+shape = SubResource("RectangleShape2D_4kxuq")

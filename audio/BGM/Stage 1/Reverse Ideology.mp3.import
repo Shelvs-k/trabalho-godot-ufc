@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://birhifsyv0tpy"
+path="res://.godot/imported/Reverse Ideology.mp3-264c4b2f60814feb660e57bf4b424171.mp3str"
+
+[deps]
+
+source_file="res://audio/BGM/Stage 1/Reverse Ideology.mp3"
+dest_files=["res://.godot/imported/Reverse Ideology.mp3-264c4b2f60814feb660e57bf4b424171.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

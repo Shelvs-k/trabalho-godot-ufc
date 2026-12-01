@@ -26,6 +26,9 @@ func _aplicar_dano_inicial() -> void:
 		var inimigo := no as Inimigo
 		if inimigo == null or inimigo.inimigo_morto:
 			continue
-		inimigo.receber_dano(25, global_position, causador)
+		if inimigo.has_method("receber_dano_spell_card"):
+			inimigo.receber_dano_spell_card(25, global_position, causador)
+		else:
+			inimigo.receber_dano(25, global_position, causador)
 	GameManager.silenciar_som_pontuacao = false
 	GameManager.silenciar_sons_inimigos = false
