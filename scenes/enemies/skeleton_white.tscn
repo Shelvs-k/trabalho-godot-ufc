@@ -444,6 +444,7 @@ velocidade = 150.0
 distancia_ataque = 120.0
 frames_attack_01 = Array[int]([5, 6, 7])
 frames_attack_02 = Array[int]([3, 4, 5])
+pontos_por_morte = 100
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1094031793]
 texture_filter = 1

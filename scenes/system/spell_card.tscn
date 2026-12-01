@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0axyf7e36dak"]
+
+[ext_resource type="Script" uid="uid://b5kdr4ns8724g" path="res://scripts/player/spell_card.gd" id="1_spell"]
+[ext_resource type="AudioStream" uid="uid://nf4jgnr4cagh" path="res://audio/SFX/spellcard-warning-sfx.mp3" id="2_warning"]
+
+[node name="SpellCard" type="Node2D" unique_id=1527055051]
+script = ExtResource("1_spell")
+
+[node name="SomAtivacao" type="AudioStreamPlayer" parent="." unique_id=1874156933]
+stream = ExtResource("2_warning")

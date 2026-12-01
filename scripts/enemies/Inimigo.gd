@@ -13,6 +13,7 @@ const SONS_DANO: Array[AudioStream] = [
 @export_group("Combate")
 @export var vida_maxima: int = 3
 @export var dano: int = 1
+@export var pontos_por_morte: int = 0
 @export var knockback_horizontal: float = 250.0
 @export var knockback_vertical: float = 150.0
 @export var gravidade: float = 980.0
@@ -144,16 +145,16 @@ func _ao_area_entrar_na_hurtbox(area: Area2D) -> void:
 	var valor = atacante.get("dano_ataque")
 	if valor != null:
 		dano_recebido = int(valor)
-	receber_dano(dano_recebido, atacante.global_position)
+	receber_dano(dano_recebido, atacante.global_position, atacante)
 
 
-func receber_dano(valor: int, origem: Vector2) -> void:
+func receber_dano(valor: int, origem: Vector2, atacante: Node = null) -> void:
 	if inimigo_morto or valor <= 0:
 		return
 	_tocar_som_dano()
 	vida = maxi(0, vida - valor)
 	if vida == 0:
-		morrer()
+		morrer(atacante)
 		return
 
 	_desativar_areas_de_combate()
@@ -167,15 +168,19 @@ func receber_dano(valor: int, origem: Vector2) -> void:
 
 
 func _tocar_som_dano() -> void:
+	if GameManager.silenciar_sons_inimigos:
+		return
 	jogador_sfx.stream = SONS_DANO.pick_random()
 	jogador_sfx.volume_db = -5
 	jogador_sfx.play()
 
 
-func morrer() -> void:
+func morrer(causador: Node = null) -> void:
 	if inimigo_morto:
 		return
 	inimigo_morto = true
+	if is_instance_valid(causador) and causador.is_in_group("player"):
+		GameManager.adicionar_pontos(pontos_por_morte)
 	_desativar_areas_de_combate()
 	morreu.emit()
 	if hurtbox:

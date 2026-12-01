@@ -20,6 +20,7 @@ const SONS_DANO: Array[AudioStream] = [
 	preload("res://audio/SFX/damage1-sfx.mp3")
 ]
 const SOM_MORTE: AudioStream = preload("res://audio/SFX/death-sfx.mp3")
+const CENA_SPELL_CARD: PackedScene = preload("res://scenes/system/spell_card.tscn")
 var jogador_sfx: AudioStreamPlayer
 
 # Movimento
@@ -98,6 +99,7 @@ var resgate_aereo_disponivel: bool = true
 var invulneravel_antes_resgate: bool = false
 var tempo_invulneravel_antes_resgate: float = 0.0
 var morte_em_progresso: bool = false
+var spell_card_ativa: bool = false
 var tween_piscada: Tween
 
 
@@ -132,6 +134,9 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
+	if Input.is_action_just_pressed("spell"):
+		_tentar_ativar_spell_card()
+
 	var currentAnim: String
 	var direction = Input.get_axis("left", "right")
 	var correndo = Input.is_action_pressed("run") and direction != 0
@@ -153,8 +158,8 @@ func _physics_process(delta: float) -> void:
 		tempo_invulneravel -= delta
 
 		if tempo_invulneravel <= 0:
-			invulneravel = false
 			tempo_invulneravel = 0.0
+			invulneravel = spell_card_ativa
 
 	# Entrada de ataque
 	if not resgate_aereo_ativo and Input.is_action_just_pressed("attack"):
@@ -400,6 +405,33 @@ func receber_dano(dano: int, origem: Vector2) -> bool:
 	return true
 
 
+func _tentar_ativar_spell_card() -> void:
+	if morte_em_progresso or vida <= 0 or resgate_aereo_ativo or spell_card_ativa:
+		return
+	if not GameManager.consumir_bomba():
+		return
+
+	var spell_card := CENA_SPELL_CARD.instantiate() as SpellCard
+	spell_card_ativa = true
+	invulneravel = true
+	tempo_invulneravel = maxf(
+		tempo_invulneravel,
+		spell_card.duracao_execucao + 3.0
+	)
+	spell_card.concluida.connect(_ao_spell_card_concluida)
+	var cena_atual := get_tree().current_scene
+	if cena_atual == null:
+		cena_atual = get_tree().root
+	cena_atual.add_child(spell_card)
+	spell_card.global_position = global_position
+
+
+func _ao_spell_card_concluida() -> void:
+	spell_card_ativa = false
+	invulneravel = true
+	tempo_invulneravel = maxf(tempo_invulneravel, 3.0)
+
+
 func _limite_inferior_resgate() -> float:
 	return float(camera_jogador.limit_bottom) + margem_resgate_inferior
 
@@ -436,8 +468,8 @@ func _atualizar_resgate_aereo(delta: float) -> void:
 
 	resgate_aereo_ativo = false
 	tempo_resgate_aereo = 0.0
-	invulneravel = invulneravel_antes_resgate
-	tempo_invulneravel = tempo_invulneravel_antes_resgate
+	invulneravel = invulneravel_antes_resgate or spell_card_ativa or tempo_invulneravel > 0.0
+	tempo_invulneravel = maxf(tempo_invulneravel_antes_resgate, tempo_invulneravel)
 
 
 func _atualizar_alerta_vida_baixa() -> void:
@@ -530,7 +562,7 @@ func registrar_acerto(alvo: Node) -> void:
 		return
 
 	alvos_atingidos.append(alvo)
-	alvo.receber_dano(dano_ataque, global_position)
+	alvo.receber_dano(dano_ataque, global_position, self)
 
 
 # Define o estado após uma ação terminar
@@ -721,7 +753,7 @@ func _ao_perder_vida() -> void:
 	_atualizar_alerta_vida_baixa()
 	morte_em_progresso = false
 	invulneravel = true
-	tempo_invulneravel = 2.0
+	tempo_invulneravel = maxf(tempo_invulneravel, 2.0)
 	estadoAnimacao = EstadoAnim.IDLE
 	modulate.a = 1.0
 	tween_piscada = create_tween().set_loops()
@@ -732,8 +764,11 @@ func _ao_perder_vida() -> void:
 		tween_piscada.kill()
 	tween_piscada = null
 	modulate.a = 1.0
-	invulneravel = false
-	tempo_invulneravel = 0.0
+	if tempo_invulneravel <= 0.0 and not spell_card_ativa:
+		invulneravel = false
+		tempo_invulneravel = 0.0
+	else:
+		invulneravel = true
 
 func _ao_game_over() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/game_over.tscn")

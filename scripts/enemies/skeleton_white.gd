@@ -119,10 +119,10 @@ func _verificar_jogador_na_hitbox() -> void:
 		acertar_reimu(area, hitboxes_atingidas)
 
 
-func receber_dano(valor: int, origem: Vector2) -> void:
+func receber_dano(valor: int, origem: Vector2, atacante: Node = null) -> void:
 	if inimigo_morto:
 		return
-	super.receber_dano(valor, origem)
+	super.receber_dano(valor, origem, atacante)
 	if not inimigo_morto:
 		estado = Estado.HURT
 

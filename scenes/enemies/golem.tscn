@@ -371,6 +371,7 @@ scale = Vector2(5, 5)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_txad0")
+pontos_por_morte = 500
 distancia_ataque = 200.0
 vida_maxima = 10
 dano = 2
