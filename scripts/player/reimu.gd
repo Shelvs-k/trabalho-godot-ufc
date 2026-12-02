@@ -272,6 +272,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= jump_release_velocity_ratio
 
 	move_and_slide()
+	if is_on_floor():
+		resgate_aereo_disponivel = true
 	_verificar_alvos_atingidos()
 	_verificar_inicio_resgate_aereo()
 
@@ -448,14 +450,13 @@ func _limite_inferior_resgate() -> float:
 
 
 func _verificar_inicio_resgate_aereo() -> void:
-	if resgate_aereo_ativo:
+	if resgate_aereo_ativo or is_on_floor():
 		return
-	if is_on_floor() or global_position.y <= _limite_inferior_resgate():
-		resgate_aereo_disponivel = true
+	if global_position.y <= _limite_inferior_resgate():
 		return
 	if not resgate_aereo_disponivel:
+		GameManager.perder_vida()
 		return
-
 	resgate_aereo_ativo = true
 	resgate_aereo_disponivel = false
 	tempo_resgate_aereo = duracao_resgate_aereo
@@ -471,8 +472,6 @@ func _verificar_inicio_resgate_aereo() -> void:
 func _atualizar_resgate_aereo(delta: float) -> void:
 	if not resgate_aereo_ativo:
 		return
-	if is_on_floor() or global_position.y <= _limite_inferior_resgate():
-		resgate_aereo_disponivel = true
 	tempo_resgate_aereo -= delta
 	if tempo_resgate_aereo > 0.0:
 		return
@@ -759,6 +758,7 @@ func _ao_perder_vida() -> void:
 	modulate.a = 0.0
 	await get_tree().create_timer(1.5).timeout
 	global_position = GameManager.obter_ponto_respawn()
+	resgate_aereo_disponivel = true
 	velocity = Vector2.ZERO
 	vida = vida_maxima
 	vida_atualizada.emit(vida, vida_maxima)
