@@ -4,6 +4,7 @@ const SOM_PONTOS: AudioStream = preload("res://audio/SFX/itemcollect-sfx.mp3")
 const SOM_VIDA_EXTRA: AudioStream = preload("res://audio/SFX/life-get-sfx.mp3")
 const SOM_BOMBA: AudioStream = preload("res://audio/SFX/bomb-get-sfx.mp3")
 const SOM_PODER: AudioStream = preload("res://audio/SFX/powerup-sfx.mp3")
+var jogador_som_pontuacao: AudioStreamPlayer
 
 const VIDAS_INICIAIS: int = 2
 const PONTOS_POR_VIDA: int = 10000
@@ -33,13 +34,18 @@ signal bombas_alteradas(novas_bombas: int)
 signal poder_alterado(novo_poder: float)
 signal mensagem_item(mensagem: String)
 
+func _ready() -> void:
+	jogador_som_pontuacao = AudioStreamPlayer.new()
+	jogador_som_pontuacao.stream = SOM_PONTOS
+	add_child(jogador_som_pontuacao)
+
 func adicionar_pontos(pontos: int) -> void:
 	if pontos <= 0:
 		return
 	pontuacao += pontos
 	pontuacao_alterada.emit(pontuacao)
-	if not silenciar_som_pontuacao:
-		_tocar_som(SOM_PONTOS)
+	if not silenciar_som_pontuacao and not jogador_som_pontuacao.playing:
+		jogador_som_pontuacao.play()
 	while pontuacao >= proxima_vida_extra:
 		proxima_vida_extra += PONTOS_POR_VIDA
 		vidas += 1
