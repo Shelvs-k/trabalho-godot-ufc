@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dl8y77k34lo77"]
+
+[ext_resource type="Script" uid="uid://egbw4j6nrgf8" path="res://scripts/items/Item.gd" id="1_6aywk"]
+[ext_resource type="Texture2D" uid="uid://c6wctox0541aj" path="res://sprites/items/power.png" id="2_6ttwp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(12, 12)
+
+[node name="Power" type="Area2D" unique_id=1270765289]
+collision_mask = 2
+script = ExtResource("1_6aywk")
+quantidade = 0.25
+metadata/_custom_type_script = "uid://egbw4j6nrgf8"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=528213882]
+texture = ExtResource("2_6ttwp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1997150948]
+shape = SubResource("RectangleShape2D_4kxuq")

@@ -3,15 +3,18 @@ extends Node
 const SOM_PONTOS: AudioStream = preload("res://audio/SFX/itemcollect-sfx.mp3")
 const SOM_VIDA_EXTRA: AudioStream = preload("res://audio/SFX/life-get-sfx.mp3")
 const SOM_BOMBA: AudioStream = preload("res://audio/SFX/bomb-get-sfx.mp3")
+const SOM_PODER: AudioStream = preload("res://audio/SFX/powerup-sfx.mp3")
 
 const VIDAS_INICIAIS: int = 2
 const PONTOS_POR_VIDA: int = 10000
 const BOMBAS_INICIAIS: int = 1
 const BOMBAS_MAXIMAS: int = 4
+const PODER_MAXIMO: float = 4.00
 
 var pontuacao: int = 0
 var vidas: int = VIDAS_INICIAIS
 var bombas: int = BOMBAS_INICIAIS
+var poder: float = 0.00
 var proxima_vida_extra: int = PONTOS_POR_VIDA
 var ultimo_checkpoint: Vector2
 var checkpoint_ativado: bool = false
@@ -20,11 +23,14 @@ var ponto_inicial_registrado: bool = false
 var silenciar_som_pontuacao: bool = false
 var silenciar_sons_inimigos: bool = false
 
+var ofudas: int = 0
+
 signal vida_perdida
 signal game_over
 signal pontuacao_alterada(nova_pontuacao: int)
 signal vidas_alteradas(novas_vidas: int)
 signal bombas_alteradas(novas_bombas: int)
+signal poder_alterado(novo_poder: float)
 
 func adicionar_pontos(pontos: int) -> void:
 	if pontos <= 0:
@@ -59,6 +65,30 @@ func adicionar_bombas(quantidade: int = 1) -> void:
 		bombas_alteradas.emit(bombas)
 		_tocar_som(SOM_BOMBA)
 
+func adicionar_ofudas(quantidade: int) -> void:
+	if quantidade <= 0:
+		return
+
+	ofudas += quantidade
+	_tocar_som(SOM_PONTOS)
+
+func adicionar_poder(quantidade: float) -> void:
+	if quantidade <= 0.0 or poder >= PODER_MAXIMO:
+		return
+	var poder_anterior := poder
+	poder = minf(poder + quantidade, PODER_MAXIMO)
+	if is_equal_approx(poder, poder_anterior):
+		return
+	poder_alterado.emit(poder)
+	_tocar_som(SOM_PODER)
+
+
+func zerar_poder() -> void:
+	if is_zero_approx(poder):
+		return
+	poder = 0.0
+	poder_alterado.emit(poder)
+
 
 func consumir_bomba() -> bool:
 	if bombas <= 0:
@@ -84,6 +114,7 @@ func obter_ponto_respawn() -> Vector2:
 func preparar_continuacao() -> void:
 	vidas = VIDAS_INICIAIS
 	bombas = BOMBAS_INICIAIS
+	ofudas = 0
 
 	# A próxima vida extra continua respeitando a pontuação atual.
 	proxima_vida_extra = (
@@ -109,6 +140,7 @@ func reiniciar_jogo() -> void:
 	vidas = VIDAS_INICIAIS
 	bombas = BOMBAS_INICIAIS
 	proxima_vida_extra = PONTOS_POR_VIDA
+	ofudas = 0
 
 	ultimo_checkpoint = Vector2.ZERO
 	checkpoint_ativado = false
@@ -121,6 +153,40 @@ func reiniciar_jogo() -> void:
 	pontuacao_alterada.emit(pontuacao)
 	vidas_alteradas.emit(vidas)
 	bombas_alteradas.emit(bombas)
+
+func processar_item(
+	item: Item,
+	coletor: Node2D,
+	tipo: Item.Tipo,
+	quantidade: float
+) -> void:
+	if not is_instance_valid(item):
+		return
+	if quantidade <= 0.0:
+		item.coletado = false
+		return
+	var aplicado := false
+	match tipo:
+		Item.Tipo.POWER:
+			if poder < PODER_MAXIMO:
+				var poder_anterior := poder
+				adicionar_poder(quantidade)
+				aplicado = poder > poder_anterior
+		Item.Tipo.BOMBA:
+			if bombas < BOMBAS_MAXIMAS:
+				var bombas_anteriores := bombas
+				adicionar_bombas(roundi(quantidade))
+				aplicado = bombas > bombas_anteriores
+		Item.Tipo.OFUDA:
+			adicionar_ofudas(roundi(quantidade))
+			aplicado = roundi(quantidade) > 0
+		Item.Tipo.CURA:
+			if coletor.has_method("curar"):
+				aplicado = coletor.curar(roundi(quantidade))
+	if aplicado:
+		item.queue_free()
+	else:
+		item.coletado = false
 
 func _tocar_som(som: AudioStream) -> void:
 	var jogador_sfx := AudioStreamPlayer.new()

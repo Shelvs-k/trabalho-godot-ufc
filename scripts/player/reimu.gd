@@ -368,6 +368,17 @@ func _physics_process(delta: float) -> void:
 		animReimu.play(currentAnim)
 		_atualizar_hitbox()
 
+func curar(quantidade: int) -> bool:
+	if quantidade <= 0 or vida >= vida_maxima:
+		return false
+
+	var vida_anterior := vida
+	vida = mini(vida + quantidade, vida_maxima)
+
+	vida_atualizada.emit(vida, vida_maxima)
+	_atualizar_alerta_vida_baixa()
+
+	return vida > vida_anterior
 
 # Recebe dano de inimigos
 func receber_dano(dano: int, origem: Vector2) -> bool:

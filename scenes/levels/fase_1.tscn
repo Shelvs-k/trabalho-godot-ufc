@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://drjd0b3g8ih6" path="res://scenes/system/enemy_spawner.tscn" id="19_pv4qf"]
 [ext_resource type="PackedScene" uid="uid://cmgt10ljge8ka" path="res://scenes/system/checkpoint.tscn" id="20_xuap2"]
 [ext_resource type="PackedScene" uid="uid://c7hd1rdygadw8" path="res://scenes/enemies/giant_skeleton.tscn" id="21_hq2km"]
+[ext_resource type="PackedScene" uid="uid://dl8y77k34lo77" path="res://scenes/items/power.tscn" id="23_cnh1q"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omirp"]
 texture = ExtResource("2_ti0he")
@@ -357,7 +358,7 @@ tile_map_data = PackedByteArray("AAAZABAAAAADAAIAAAAZAA8AAAADAAEAAAAZAA4AAAADAAE
 tile_set = SubResource("TileSet_puiwa")
 
 [node name="Reimu" parent="." unique_id=1559367311 instance=ExtResource("1_1ocf6")]
-position = Vector2(52219, 292)
+position = Vector2(752, 608)
 collision_layer = 2
 speed = 400.0
 
@@ -679,3 +680,6 @@ shape = SubResource("RectangleShape2D_4kxuq")
 
 [node name="Checkpoint2" parent="." unique_id=435440914 instance=ExtResource("20_xuap2")]
 position = Vector2(2152, 710)
+
+[node name="Power" parent="." unique_id=1270765289 instance=ExtResource("23_cnh1q")]
+position = Vector2(1006, 674)
