@@ -308,10 +308,12 @@ script = ExtResource("1_bu14u")
 distancia_ataque = 500.0
 distancia_vertical_ataque = 500.0
 frames_attack = Array[int]([6, 7, 8, 9])
-vida_maxima = 1
+vida_maxima = 60
 dano = 4
-pontos_por_morte = 15000
 distancia_deteccao = 2000.0
+quantidade_fragmentos_power = 50
+valor_fragmento_power = 0.04
+quantidade_points = 15000
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1324321081]
 texture_filter = 1

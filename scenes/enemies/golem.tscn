@@ -371,11 +371,12 @@ scale = Vector2(5, 5)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_txad0")
-pontos_por_morte = 500
 distancia_ataque = 200.0
+intervalo_ataque = 2.0
 vida_maxima = 10
 dano = 2
-intervalo_ataque = 2.0
+quantidade_fragmentos_power = 10
+quantidade_points = 500
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1662729339]
 texture_filter = 1

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://qrqyun1pf4wf"]
+
+[ext_resource type="Script" uid="uid://egbw4j6nrgf8" path="res://scripts/items/Item.gd" id="1_mwknh"]
+[ext_resource type="Texture2D" uid="uid://b6ica0pg8bsq3" path="res://sprites/items/ofuda.png" id="2_mwknh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(28, 60)
+
+[sub_resource type="Animation" id="Animation_6aywk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ttwp"]
+resource_name = "fly"
+length = 0.26666668
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, -2), Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r2ltc"]
+_data = {
+&"RESET": SubResource("Animation_6aywk"),
+&"fly": SubResource("Animation_6ttwp")
+}
+
+[node name="Ofuda" type="Area2D" unique_id=1270765289]
+collision_mask = 2
+script = ExtResource("1_mwknh")
+tipo = 0
+metadata/_custom_type_script = "uid://egbw4j6nrgf8"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=528213882]
+texture = ExtResource("2_mwknh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1997150948]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=352511202]
+libraries/ = SubResource("AnimationLibrary_r2ltc")

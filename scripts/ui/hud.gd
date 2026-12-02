@@ -5,6 +5,10 @@ extends CanvasLayer
 @onready var pontuacao: Label = $Interface/Pontuacao
 @onready var vidas: Label = $Interface/Vidas
 @onready var bombas: Label = $Interface/Bombas
+@onready var poder: Label = $Interface/Power
+@onready var mensagem_item: Label = $MensagemItem
+
+var tween_mensagem: Tween
 
 var jogador: Node
 var animacao_aviso: Tween
@@ -18,6 +22,9 @@ func _ready() -> void:
 	_atualizar_vidas(GameManager.vidas)
 	GameManager.bombas_alteradas.connect(_atualizar_bombas)
 	_atualizar_bombas(GameManager.bombas)
+	GameManager.poder_alterado.connect(_atualizar_poder)
+	_atualizar_poder(GameManager.poder)
+	GameManager.mensagem_item.connect(_mostrar_mensagem_item)
 	if jogador == null:
 		push_warning("HUD: nenhum jogador foi encontrado no grupo 'player'.")
 		return
@@ -59,3 +66,36 @@ func _atualizar_vidas(novas_vidas: int) -> void:
 
 func _atualizar_bombas(novas_bombas: int) -> void:
 	bombas.text = "BOMBAS × %d" % novas_bombas
+
+func _atualizar_poder(novo_poder: float) -> void:
+	poder.text = "POWER × %.2f" % novo_poder
+
+func _mostrar_mensagem_item(mensagem: String) -> void:
+	if tween_mensagem and tween_mensagem.is_running():
+		tween_mensagem.kill()
+
+	mensagem_item.text = mensagem
+	mensagem_item.visible = true
+	mensagem_item.modulate.a = 0.0
+
+	tween_mensagem = create_tween()
+
+	tween_mensagem.tween_property(
+		mensagem_item,
+		"modulate:a",
+		1.0,
+		0.25
+	)
+
+	tween_mensagem.tween_interval(1.5)
+
+	tween_mensagem.tween_property(
+		mensagem_item,
+		"modulate:a",
+		0.0,
+		0.5
+	)
+
+	tween_mensagem.tween_callback(
+		func(): mensagem_item.visible = false
+	)

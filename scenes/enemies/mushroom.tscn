@@ -364,10 +364,12 @@ scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_70lkm")
-pontos_por_morte = 150
 velocidade = 200.0
 distancia_ataque = 100.0
 velocidade_investida = 400.0
+quantidade_fragmentos_power = 5
+valor_fragmento_power = 0.01
+quantidade_points = 150
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=880689134]
 texture_filter = 1

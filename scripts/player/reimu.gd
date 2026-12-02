@@ -573,7 +573,8 @@ func registrar_acerto(alvo: Node) -> void:
 		return
 
 	alvos_atingidos.append(alvo)
-	alvo.receber_dano(dano_ataque, global_position, self)
+	var dano = dano_ataque + floori(GameManager.poder) + GameManager.ofudas
+	alvo.receber_dano(dano, global_position, self)
 
 
 # Define o estado após uma ação terminar

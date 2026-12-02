@@ -260,7 +260,7 @@ func morrer(causador: Node = null) -> void:
 		return
 	inimigo_morto = true
 	if is_instance_valid(causador) and causador.is_in_group("player"):
-		GameManager.adicionar_pontos(pontos_por_morte)
+		gerar_drops()
 		GameManager.adicionar_bombas(1)
 	_desativar_areas_de_combate()
 	morreu.emit()

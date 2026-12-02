@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cmwdh6e43ydvt"]
+
+[ext_resource type="Script" uid="uid://egbw4j6nrgf8" path="res://scripts/items/Item.gd" id="1_0tohp"]
+[ext_resource type="Texture2D" uid="uid://bhshc2voien1e" path="res://sprites/items/hp.png" id="2_0tohp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(12, 12)
+
+[sub_resource type="Animation" id="Animation_6aywk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6ttwp"]
+resource_name = "fly"
+length = 0.26666668
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, -1), Vector2(0, -2), Vector2(0, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r2ltc"]
+_data = {
+&"RESET": SubResource("Animation_6aywk"),
+&"fly": SubResource("Animation_6ttwp")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kxuq"]
+radius = 137.09122
+
+[node name="Heal" type="Area2D" unique_id=1270765289]
+collision_mask = 2
+script = ExtResource("1_0tohp")
+tipo = 1
+metadata/_custom_type_script = "uid://egbw4j6nrgf8"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=528213882]
+texture = ExtResource("2_0tohp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1997150948]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=352511202]
+libraries/ = SubResource("AnimationLibrary_r2ltc")
+
+[node name="Detector" type="Area2D" parent="." unique_id=1784128409]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=2015362963]
+shape = SubResource("CircleShape2D_4kxuq")
+debug_color = Color(0.9695274, 0, 0.46390176, 0.41960785)

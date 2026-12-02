@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d3h6jysiglab4"]
+
+[ext_resource type="Texture2D" uid="uid://cx5fjwwfn70kb" path="res://sprites/items/point.png" id="1_8palc"]
+[ext_resource type="Script" uid="uid://yja43i67th8r" path="res://scripts/items/points.gd" id="1_f51o6"]
+
+[node name="Points" type="Node2D" unique_id=1730268094]
+script = ExtResource("1_f51o6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2023840227]
+texture = ExtResource("1_8palc")

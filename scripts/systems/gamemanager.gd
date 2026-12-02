@@ -31,6 +31,7 @@ signal pontuacao_alterada(nova_pontuacao: int)
 signal vidas_alteradas(novas_vidas: int)
 signal bombas_alteradas(novas_bombas: int)
 signal poder_alterado(novo_poder: float)
+signal mensagem_item(mensagem: String)
 
 func adicionar_pontos(pontos: int) -> void:
 	if pontos <= 0:
@@ -68,9 +69,8 @@ func adicionar_bombas(quantidade: int = 1) -> void:
 func adicionar_ofudas(quantidade: int) -> void:
 	if quantidade <= 0:
 		return
-
 	ofudas += quantidade
-	_tocar_som(SOM_PONTOS)
+	_tocar_som(SOM_PODER)
 
 func adicionar_poder(quantidade: float) -> void:
 	if quantidade <= 0.0 or poder >= PODER_MAXIMO:
@@ -80,8 +80,8 @@ func adicionar_poder(quantidade: float) -> void:
 	if is_equal_approx(poder, poder_anterior):
 		return
 	poder_alterado.emit(poder)
-	_tocar_som(SOM_PODER)
-
+	if floori(poder) > floori(poder_anterior):
+		_tocar_som(SOM_PODER)
 
 func zerar_poder() -> void:
 	if is_zero_approx(poder):
@@ -182,8 +182,17 @@ func processar_item(
 			aplicado = roundi(quantidade) > 0
 		Item.Tipo.CURA:
 			if coletor.has_method("curar"):
-				aplicado = coletor.curar(roundi(quantidade))
+				coletor.curar(roundi(quantidade))
+			vidas += 1
+			vidas_alteradas.emit(vidas)
+			_tocar_som(SOM_VIDA_EXTRA)
+			aplicado = true
 	if aplicado:
+		match tipo:
+			Item.Tipo.OFUDA:
+				mensagem_item.emit("+1 DANO")
+			Item.Tipo.CURA:
+				mensagem_item.emit("+1 HP | +1 VIDA")
 		item.queue_free()
 	else:
 		item.coletado = false
@@ -192,6 +201,6 @@ func _tocar_som(som: AudioStream) -> void:
 	var jogador_sfx := AudioStreamPlayer.new()
 	jogador_sfx.stream = som
 	jogador_sfx.finished.connect(jogador_sfx.queue_free)
-	jogador_sfx.volume_db = -5
+	jogador_sfx.volume_db = -10
 	add_child(jogador_sfx)
 	jogador_sfx.play()

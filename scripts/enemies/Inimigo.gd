@@ -13,7 +13,6 @@ const SONS_DANO: Array[AudioStream] = [
 @export_group("Combate")
 @export var vida_maxima: int = 3
 @export var dano: int = 1
-@export var pontos_por_morte: int = 0
 @export var knockback_horizontal: float = 250.0
 @export var knockback_vertical: float = 150.0
 @export var gravidade: float = 980.0
@@ -23,6 +22,13 @@ const SONS_DANO: Array[AudioStream] = [
 
 @export_group("Limites do mapa")
 @export var margem_queda_mapa: float = 150.0
+
+@export_group("Drops")
+@export var quantidade_fragmentos_power: int = 0
+@export var valor_fragmento_power: float = 0.05
+@export var quantidade_points: int = 0
+const CENA_POWER: PackedScene = preload("res://scenes/items/power.tscn")
+const CENA_POINTS: PackedScene = preload("res://scenes/items/points.tscn")
 
 @onready var sprite: AnimatedSprite2D = get_node_or_null("Sprite") as AnimatedSprite2D
 @onready var hurtbox: Area2D = get_node_or_null("Hurtbox") as Area2D
@@ -147,6 +153,27 @@ func _ao_area_entrar_na_hurtbox(area: Area2D) -> void:
 		dano_recebido = int(valor)
 	receber_dano(dano_recebido, atacante.global_position, atacante)
 
+func gerar_drops() -> void:
+	var pontos_de_spawn := get_tree().current_scene
+	# Fragmentos físicos de Power
+	for i in range(quantidade_fragmentos_power):
+		var fragmento := CENA_POWER.instantiate() as Item
+		fragmento.quantidade = valor_fragmento_power
+		pontos_de_spawn.add_child(fragmento)
+		var dispersao := Vector2(
+			randf_range(-45.0, 45.0),
+			randf_range(-35.0, 35.0)
+		)
+		fragmento.global_position = global_position + dispersao
+	# Efeitos visuais de Points
+	if quantidade_points > 0:
+		var quantia_pontos := 0
+		while quantia_pontos <= quantidade_points:
+			var points := CENA_POINTS.instantiate()
+			pontos_de_spawn.add_child(points)
+			points.global_position = global_position + Vector2(randi_range(-30, 30), randi_range(-30, 30))
+			points.quantidade = min(50, quantidade_points - quantia_pontos)
+			quantia_pontos += 50
 
 func receber_dano(valor: int, origem: Vector2, atacante: Node = null) -> void:
 	if inimigo_morto or valor <= 0:
@@ -180,7 +207,7 @@ func morrer(causador: Node = null) -> void:
 		return
 	inimigo_morto = true
 	if is_instance_valid(causador) and causador.is_in_group("player"):
-		GameManager.adicionar_pontos(pontos_por_morte)
+		gerar_drops()
 	_desativar_areas_de_combate()
 	morreu.emit()
 	if hurtbox:

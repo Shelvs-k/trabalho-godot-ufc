@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://iwgbha6ob5ku" path="res://sprites/environment/Health Bar/health_bar_001.png" id="3_8qguk"]
 
 [sub_resource type="SystemFont" id="SystemFont_bo48s"]
+subpixel_positioning = 0
 multichannel_signed_distance_field = true
 
 [node name="HUD" type="CanvasLayer" unique_id=1667389072]
@@ -54,12 +55,23 @@ theme_override_fonts/font = SubResource("SystemFont_bo48s")
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 2
 
-[node name="Bombas" type="Label" parent="Interface"]
+[node name="Bombas" type="Label" parent="Interface" unique_id=2142341598]
 layout_mode = 0
 offset_left = 7.4147305
 offset_top = 15.5
 offset_right = 140.82558
 offset_bottom = 65.5
+scale = Vector2(0.1, 0.1)
+theme_override_fonts/font = SubResource("SystemFont_bo48s")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 2
+
+[node name="Power" type="Label" parent="Interface" unique_id=845631534]
+layout_mode = 0
+offset_left = 7.41473
+offset_top = 21.926117
+offset_right = 140.82558
+offset_bottom = 71.92612
 scale = Vector2(0.1, 0.1)
 theme_override_fonts/font = SubResource("SystemFont_bo48s")
 theme_override_font_sizes/font_size = 36
@@ -78,5 +90,15 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 0.05, 0.05, 1)
 theme_override_font_sizes/font_size = 32
 text = "VIDA BAIXA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MensagemItem" type="Label" parent="." unique_id=616554285]
+modulate = Color(1, 1, 1, 0)
+offset_left = 860.0
+offset_top = 900.0
+offset_right = 1060.0
+offset_bottom = 945.0
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1

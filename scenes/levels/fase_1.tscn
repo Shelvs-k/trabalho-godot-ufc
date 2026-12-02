@@ -20,9 +20,11 @@
 [ext_resource type="Texture2D" uid="uid://bp40jae0ydqp2" path="res://sprites/environment/Parallax/Stage 1/Sunset/Foreground.png" id="10_hq2km"]
 [ext_resource type="AudioStream" uid="uid://dg1l2lkomliko" path="res://audio/BGM/Stage 1/The World is Made In an Adorable Way.mp3" id="18_pm110"]
 [ext_resource type="PackedScene" uid="uid://drjd0b3g8ih6" path="res://scenes/system/enemy_spawner.tscn" id="19_pv4qf"]
+[ext_resource type="PackedScene" uid="uid://cmwdh6e43ydvt" path="res://scenes/items/heal.tscn" id="20_useg7"]
 [ext_resource type="PackedScene" uid="uid://cmgt10ljge8ka" path="res://scenes/system/checkpoint.tscn" id="20_xuap2"]
 [ext_resource type="PackedScene" uid="uid://c7hd1rdygadw8" path="res://scenes/enemies/giant_skeleton.tscn" id="21_hq2km"]
-[ext_resource type="PackedScene" uid="uid://dl8y77k34lo77" path="res://scenes/items/power.tscn" id="23_cnh1q"]
+[ext_resource type="PackedScene" uid="uid://c6m07y1ciiilb" path="res://scenes/items/bomb.tscn" id="23_cnh1q"]
+[ext_resource type="PackedScene" uid="uid://qrqyun1pf4wf" path="res://scenes/items/ofuda.tscn" id="24_useg7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_omirp"]
 texture = ExtResource("2_ti0he")
@@ -632,12 +634,42 @@ inimigo = ExtResource("6_puiwa")
 position = Vector2(50500, 684)
 inimigo = ExtResource("6_puiwa")
 
+[node name="Items" type="Node2D" parent="." unique_id=459871090]
+
+[node name="Bomb" parent="Items" unique_id=1270765289 instance=ExtResource("23_cnh1q")]
+position = Vector2(7571, -1443)
+
+[node name="Heal" parent="Items" unique_id=792734818 instance=ExtResource("20_useg7")]
+position = Vector2(13351, 132)
+
+[node name="Ofuda" parent="Items" unique_id=1758608958 instance=ExtResource("24_useg7")]
+position = Vector2(36319, 966)
+
+[node name="Ofuda2" parent="Items" unique_id=590936023 instance=ExtResource("24_useg7")]
+position = Vector2(22842, -4709)
+
+[node name="Bomb2" parent="Items" unique_id=654369509 instance=ExtResource("23_cnh1q")]
+position = Vector2(15280, -2145)
+
+[node name="Heal2" parent="Items" unique_id=2091354378 instance=ExtResource("20_useg7")]
+position = Vector2(30287, -1229)
+
+[node name="Bomb3" parent="Items" unique_id=1103221837 instance=ExtResource("23_cnh1q")]
+position = Vector2(30272, -332)
+
 [node name="HUD" parent="." unique_id=1231983816 instance=ExtResource("4_hud")]
 
 [node name="Parede Invisível" type="StaticBody2D" parent="." unique_id=865142029]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Parede Invisível" unique_id=1513248551]
 position = Vector2(-68, 461.25)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Parede Invisível2" type="StaticBody2D" parent="." unique_id=500129625]
+position = Vector2(58433, -322)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parede Invisível2" unique_id=431160643]
+position = Vector2(-646, 428)
 shape = SubResource("RectangleShape2D_4kxuq")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=88070874]
@@ -665,21 +697,11 @@ position = Vector2(45659, -87)
 [node name="Checkpoint6" parent="Ckeckpoints" unique_id=347324469 instance=ExtResource("20_xuap2")]
 position = Vector2(44652, -2008)
 
-[node name="Checkpoint" parent="." unique_id=662453825 instance=ExtResource("20_xuap2")]
+[node name="Checkpoint7" parent="Ckeckpoints" unique_id=662453825 instance=ExtResource("20_xuap2")]
 position = Vector2(52791, 646)
+
+[node name="Checkpoint8" parent="Ckeckpoints" unique_id=435440914 instance=ExtResource("20_xuap2")]
+position = Vector2(2152, 710)
 
 [node name="Giant Skeleton" parent="." unique_id=1452633362 instance=ExtResource("21_hq2km")]
 position = Vector2(56358.004, 161)
-
-[node name="Parede Invisível2" type="StaticBody2D" parent="." unique_id=500129625]
-position = Vector2(58433, -322)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Parede Invisível2" unique_id=431160643]
-position = Vector2(-646, 428)
-shape = SubResource("RectangleShape2D_4kxuq")
-
-[node name="Checkpoint2" parent="." unique_id=435440914 instance=ExtResource("20_xuap2")]
-position = Vector2(2152, 710)
-
-[node name="Power" parent="." unique_id=1270765289 instance=ExtResource("23_cnh1q")]
-position = Vector2(1006, 674)
