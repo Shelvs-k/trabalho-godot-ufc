@@ -260,10 +260,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0
 
 	# Pulo
-	if not resgate_aereo_ativo and not atacando and not recebendo_hit:
+	if not resgate_aereo_ativo and not recebendo_hit:
 		if Input.is_action_just_pressed("jump") and (
 			is_on_floor() or tempo_coyote_restante > 0.0
 		):
+			if atacando:
+				combo_pendente = false
+				tempo_limite_acao = 0.0
+				alvos_atingidos.clear()	
+				_desativar_hitbox()
+
 			velocity.y = jump_velocity
 			tempo_coyote_restante = 0.0
 			estadoAnimacao = EstadoAnim.JUMP_S

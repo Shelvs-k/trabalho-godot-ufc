@@ -156,22 +156,30 @@ func _ao_area_entrar_na_hurtbox(area: Area2D) -> void:
 func gerar_drops() -> void:
 	var pontos_de_spawn := get_tree().current_scene
 	# Fragmentos físicos de Power
-	for i in range(quantidade_fragmentos_power):
-		var fragmento := CENA_POWER.instantiate() as Item
-		fragmento.quantidade = valor_fragmento_power
-		pontos_de_spawn.add_child(fragmento)
-		var dispersao := Vector2(
-			randf_range(-45.0, 45.0),
-			randf_range(-35.0, 35.0)
+	if GameManager.poder < GameManager.PODER_MAXIMO:
+		var fragmentos_restantes := floori(
+	   	(GameManager.PODER_MAXIMO - GameManager.poder) / valor_fragmento_power
 		)
-		fragmento.global_position = global_position + dispersao
+		for i in range(mini(quantidade_fragmentos_power, fragmentos_restantes)):
+			var fragmento := CENA_POWER.instantiate() as Item
+			fragmento.quantidade = valor_fragmento_power
+			pontos_de_spawn.add_child(fragmento)
+			var dispersao := Vector2(
+				randf_range(-45.0, 45.0),
+				randf_range(-35.0, 35.0)
+			)
+			fragmento.global_position = global_position + dispersao
 	# Efeitos visuais de Points
 	if quantidade_points > 0:
 		var quantia_pontos := 0
 		while quantia_pontos <= quantidade_points:
 			var points := CENA_POINTS.instantiate()
 			pontos_de_spawn.add_child(points)
-			points.global_position = global_position + Vector2(randi_range(-30, 30), randi_range(-30, 30))
+			var dispersao := Vector2(
+			randf_range(-45.0, 45.0),
+			randf_range(-35.0, 35.0)
+			)
+			points.global_position = global_position + dispersao
 			points.quantidade = min(50, quantidade_points - quantia_pontos)
 			quantia_pontos += 50
 

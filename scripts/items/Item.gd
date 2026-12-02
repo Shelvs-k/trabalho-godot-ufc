@@ -31,12 +31,18 @@ func _ready() -> void:
 		detector.body_entered.connect(_ao_detectar_jogador)
 
 func _physics_process(delta: float) -> void:
+	if tipo == Tipo.POWER and GameManager.poder >= GameManager.PODER_MAXIMO:
+		atraindo = false
+		jogador = null
+		return
+
 	if not atraindo:
 		return
 	if not is_instance_valid(jogador):
 		atraindo = false
 		jogador = null
 		return
+
 	global_position = global_position.move_toward(
 		jogador.global_position,
 		velocidade_atracao * delta
@@ -47,9 +53,11 @@ func _ao_colidir(body: Node2D) -> void:
 		return
 	coletado = true
 	item_coletado.emit(self, body, tipo, quantidade)
-
+	
 func _ao_detectar_jogador(body: Node2D) -> void:
 	if tipo != Tipo.POWER and tipo != Tipo.CURA:
+		return
+	if tipo == Tipo.POWER and GameManager.poder >= GameManager.PODER_MAXIMO:
 		return
 	if body.is_in_group("player"):
 		jogador = body
