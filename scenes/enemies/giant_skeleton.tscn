@@ -308,7 +308,7 @@ script = ExtResource("1_bu14u")
 distancia_ataque = 500.0
 distancia_vertical_ataque = 500.0
 frames_attack = Array[int]([6, 7, 8, 9])
-vida_maxima = 40
+vida_maxima = 1
 dano = 4
 pontos_por_morte = 15000
 distancia_deteccao = 2000.0
@@ -342,13 +342,13 @@ position = Vector2(-9.8, 19.90001)
 shape = SubResource("RectangleShape2D_0hihe")
 debug_color = Color(0.98986727, 0, 0.29087272, 0.41960785)
 
-[node name="DetectorBatalha" type="Area2D" parent="."]
+[node name="DetectorBatalha" type="Area2D" parent="." unique_id=145536460]
 position = Vector2(-245, 32.333332)
 collision_layer = 0
 collision_mask = 2
 
-[node name="Colisão" type="CollisionShape2D" parent="DetectorBatalha"]
+[node name="Colisão" type="CollisionShape2D" parent="DetectorBatalha" unique_id=701882459]
 shape = SubResource("RectangleShape2D_detector_batalha")
 
-[node name="PontoCheckpointBatalha" type="Marker2D" parent="."]
+[node name="PontoCheckpointBatalha" type="Marker2D" parent="." unique_id=1989685214]
 position = Vector2(-237.80026, 32.333332)
