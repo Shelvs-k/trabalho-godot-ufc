@@ -78,7 +78,10 @@ enum EstadoAnim {
 	ATTACK_03,
 	ATTACK_AIR,
 	FALLING,
-	HIT
+	HIT,
+	SPELL_S,
+	SPELL_L,
+	SPELL_E
 }
 
 var estadoAnimacao = EstadoAnim.IDLE
@@ -136,6 +139,9 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("spell"):
 		_tentar_ativar_spell_card()
+	if spell_card_ativa:
+		velocity = Vector2.ZERO
+		return
 
 	var currentAnim: String
 	var direction = Input.get_axis("left", "right")
@@ -429,9 +435,7 @@ func _tentar_ativar_spell_card() -> void:
 		return
 	if not GameManager.consumir_bomba():
 		return
-
 	var spell_card := CENA_SPELL_CARD.instantiate() as SpellCard
-	spell_card_ativa = true
 	invulneravel = true
 	tempo_invulneravel = maxf(
 		tempo_invulneravel,
@@ -441,11 +445,16 @@ func _tentar_ativar_spell_card() -> void:
 	var cena_atual := get_tree().current_scene
 	if cena_atual == null:
 		cena_atual = get_tree().root
+	spell_card_ativa = true
+	estadoAnimacao = EstadoAnim.SPELL_S
+	animReimu.play("spell_s")
+	_desativar_hitbox()
 	cena_atual.add_child(spell_card)
 	spell_card.global_position = global_position
 
 
 func _ao_spell_card_concluida() -> void:
+	estadoAnimacao = EstadoAnim.IDLE
 	spell_card_ativa = false
 	invulneravel = true
 	tempo_invulneravel = maxf(tempo_invulneravel, 3.0)
