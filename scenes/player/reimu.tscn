@@ -121,6 +121,34 @@
 [ext_resource type="Texture2D" uid="uid://c3m50uryktemt" path="res://sprites/player/movement/walk/start/walk_start_006.png" id="102_eb8fo"]
 [ext_resource type="Texture2D" uid="uid://ubnqnaukvlbt" path="res://sprites/player/movement/walk/start/walk_start_007.png" id="103_s06aa"]
 [ext_resource type="AudioStream" uid="uid://vnoxgc5bcxsb" path="res://audio/SFX/low-life-warning-sfx.wav" id="104_low_life"]
+[ext_resource type="Texture2D" uid="uid://cewrjy0ydc8r4" path="res://sprites/player/attacks/spell card/end/spell_end_001.png" id="106_argtr"]
+[ext_resource type="Texture2D" uid="uid://dr0l80d670nd3" path="res://sprites/player/attacks/spell card/loop/spell_loop_001.png" id="106_xdbbd"]
+[ext_resource type="Texture2D" uid="uid://ujd2jq8pk3nj" path="res://sprites/player/attacks/spell card/loop/spell_loop_002.png" id="107_4u4ji"]
+[ext_resource type="Texture2D" uid="uid://i8rlifcrwogx" path="res://sprites/player/attacks/spell card/end/spell_end_002.png" id="107_utnuf"]
+[ext_resource type="Texture2D" uid="uid://bacawij52txva" path="res://sprites/player/attacks/spell card/loop/spell_loop_003.png" id="108_g06vh"]
+[ext_resource type="Texture2D" uid="uid://bwh0fcpulj8u" path="res://sprites/player/attacks/spell card/end/spell_end_003.png" id="108_gq3cw"]
+[ext_resource type="Texture2D" uid="uid://b2feapwxfyued" path="res://sprites/player/attacks/spell card/loop/spell_loop_004.png" id="109_argtr"]
+[ext_resource type="Texture2D" uid="uid://cs2xisoaxd4vk" path="res://sprites/player/attacks/spell card/loop/spell_loop_005.png" id="110_utnuf"]
+[ext_resource type="Texture2D" uid="uid://bjfr4ukddoqy8" path="res://sprites/player/attacks/spell card/loop/spell_loop_006.png" id="111_gq3cw"]
+[ext_resource type="Texture2D" uid="uid://7olafop1o3se" path="res://sprites/player/attacks/spell card/start/spell_start_001.png" id="112_dogf7"]
+[ext_resource type="Texture2D" uid="uid://b1c2k3w3hec1p" path="res://sprites/player/attacks/spell card/start/spell_start_002.png" id="113_m8pjn"]
+[ext_resource type="Texture2D" uid="uid://bo8k3nxfxe58i" path="res://sprites/player/attacks/spell card/start/spell_start_003.png" id="114_a4ro4"]
+[ext_resource type="Texture2D" uid="uid://dk4u8vva6a62s" path="res://sprites/player/attacks/spell card/start/spell_start_004.png" id="115_fg6np"]
+[ext_resource type="Texture2D" uid="uid://bs1ggafelmbql" path="res://sprites/player/attacks/spell card/start/spell_start_005.png" id="116_p7bhd"]
+[ext_resource type="Texture2D" uid="uid://dwlfhqd7kke8m" path="res://sprites/player/attacks/spell card/start/spell_start_006.png" id="117_wrg51"]
+[ext_resource type="Texture2D" uid="uid://2xeyoakqtynf" path="res://sprites/player/attacks/spell card/start/spell_start_007.png" id="118_msfpw"]
+[ext_resource type="Texture2D" uid="uid://d3616vsuf8dq4" path="res://sprites/player/attacks/spell card/start/spell_start_008.png" id="119_ob8hs"]
+[ext_resource type="Texture2D" uid="uid://cjftj2cdxsgln" path="res://sprites/player/attacks/spell card/start/spell_start_009.png" id="120_561d3"]
+[ext_resource type="Texture2D" uid="uid://dsfojiv4xge3r" path="res://sprites/player/attacks/spell card/start/spell_start_010.png" id="121_xuwqx"]
+[ext_resource type="Texture2D" uid="uid://xrtwo8db2alj" path="res://sprites/player/attacks/spell card/start/spell_start_011.png" id="122_s205l"]
+[ext_resource type="Texture2D" uid="uid://c2k3kvtutx17e" path="res://sprites/player/attacks/spell card/start/spell_start_012.png" id="123_n2l1m"]
+[ext_resource type="Texture2D" uid="uid://da1cw3twad4gd" path="res://sprites/player/attacks/spell card/start/spell_start_013.png" id="124_vop8n"]
+[ext_resource type="Texture2D" uid="uid://bdni555rj1a00" path="res://sprites/player/attacks/spell card/start/spell_start_014.png" id="125_p1oyt"]
+[ext_resource type="Texture2D" uid="uid://ds2y4hfr2hgjq" path="res://sprites/player/attacks/spell card/start/spell_start_015.png" id="126_em6xt"]
+[ext_resource type="Texture2D" uid="uid://bqve8gpu8gn6y" path="res://sprites/player/attacks/spell card/start/spell_start_016.png" id="127_i3p7i"]
+[ext_resource type="Texture2D" uid="uid://d2pxiofos5fuq" path="res://sprites/player/attacks/spell card/start/spell_start_017.png" id="128_pt1c4"]
+[ext_resource type="Texture2D" uid="uid://ccnrm7mhcvqff" path="res://sprites/player/attacks/spell card/start/spell_start_018.png" id="129_xepfb"]
+[ext_resource type="Texture2D" uid="uid://bjc0gg81nca06" path="res://sprites/player/attacks/spell card/start/spell_start_019.png" id="130_j732v"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4kxuq"]
 animations = [{
@@ -499,6 +527,105 @@ animations = [{
 }],
 "loop": 0,
 "name": &"jump_s",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("106_argtr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_utnuf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_gq3cw")
+}],
+"loop": 0,
+"name": &"spell_e",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("106_xdbbd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_4u4ji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_g06vh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_argtr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_utnuf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_gq3cw")
+}],
+"loop": 1,
+"name": &"spell_l",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("112_dogf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_m8pjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_a4ro4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_fg6np")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_p7bhd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_wrg51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_msfpw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_ob8hs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_561d3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_xuwqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_s205l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_n2l1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_vop8n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_p1oyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_em6xt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_i3p7i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_pt1c4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_xepfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_j732v")
+}],
+"loop": 0,
+"name": &"spell_s",
 "speed": 20.0
 }, {
 "frames": [{
@@ -584,8 +711,8 @@ frames_attack_air = Array[int]([6, 7, 8, 9, 10])
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1107217898]
 sprite_frames = SubResource("SpriteFrames_4kxuq")
-animation = &"attack_02"
-frame = 12
+animation = &"spell_e"
+frame = 2
 frame_progress = 1.0
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1336153033 groups=["player_hitbox"]]
