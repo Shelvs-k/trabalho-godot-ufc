@@ -103,6 +103,7 @@ var invulneravel_antes_resgate: bool = false
 var tempo_invulneravel_antes_resgate: float = 0.0
 var morte_em_progresso: bool = false
 var spell_card_ativa: bool = false
+var spell_card_gravidade_ativa: bool = false
 var tween_piscada: Tween
 
 
@@ -140,7 +141,13 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("spell"):
 		_tentar_ativar_spell_card()
 	if spell_card_ativa:
-		velocity = Vector2.ZERO
+		velocity.x = 0.0
+		if spell_card_gravidade_ativa:
+			if not is_on_floor():
+				velocity += get_gravity() * delta
+			move_and_slide()
+		else:
+			velocity.y = 0.0
 		return
 
 	var currentAnim: String
@@ -436,6 +443,7 @@ func _tentar_ativar_spell_card() -> void:
 	if not GameManager.consumir_bomba():
 		return
 	var spell_card := CENA_SPELL_CARD.instantiate() as SpellCard
+	spell_card_gravidade_ativa = false
 	invulneravel = true
 	tempo_invulneravel = maxf(
 		tempo_invulneravel,

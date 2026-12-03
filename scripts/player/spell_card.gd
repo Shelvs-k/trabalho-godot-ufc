@@ -97,13 +97,11 @@ func _iniciar_preparacao() -> void:
 			0.6
 		).set_trans(Tween.TRANS_SINE)
 
-	# Espera o som terminar antes de desativar o loop.
+	# Garante que a animação continue em loop durante a cinemática.
+	sprite.sprite_frames.set_animation_loop("spell_l", true)
+
+	# Espera o som terminar.
 	await $SomAtivacao.finished
-
-	sprite.sprite_frames.set_animation_loop("spell_l", false)
-
-	# Espera a animação atual terminar.
-	await sprite.animation_finished
 
 	# Garante que todas as transições tenham terminado.
 	if tween_apresentacao.is_running():
@@ -217,13 +215,6 @@ func _aplicar_dano_spell() -> void:
 
 
 func _finalizar_spell_card() -> void:
-	# Reimu começa a animação final.
-	sprite.sprite_frames.set_animation_loop("spell_e", false)
-	sprite.play("spell_e")
-
-	# A magia elimina os inimigos.
-	_aplicar_dano_spell()
-
 	# Restaura câmera, iluminação e imagem simultaneamente.
 	var tween_final := create_tween().set_parallel(true)
 
@@ -248,15 +239,22 @@ func _finalizar_spell_card() -> void:
 		0.6
 	)
 
-	# Espera a animação e as transições terminarem.
+	# Espera toda a restauração visual terminar.
+	await tween_final.finished
+
+	# Agora Reimu pode voltar a sofrer gravidade.
+	reimu.spell_card_gravidade_ativa = true
+
+	# Inicia a animação final.
+	reimu.estadoAnimacao = reimu.EstadoAnim.SPELL_E
+	sprite.sprite_frames.set_animation_loop("spell_e", false)
+	sprite.play("spell_e")
+
+	# A magia elimina os inimigos.
+	_aplicar_dano_spell()
+
+	# Espera a animação final terminar.
 	await sprite.animation_finished
-
-	# Reimu já retorna ao idle enquanto a câmera está voltando.
-	reimu.estadoAnimacao = reimu.EstadoAnim.IDLE
-	sprite.play("idle")
-
-	if tween_final.is_running():
-		await tween_final.finished
 
 	# Restaura a ordem de desenho original da Reimu.
 	sprite.z_index = z_index_original
