@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwocdlcuval5d"
-path="res://.godot/imported/gameover_screen.png-c4873253aac6e9909cfd75ee4d8da828.ctex"
+uid="uid://8cpuhx6ynstg"
+path="res://.godot/imported/winscreen.png-2fc2e65b75d6883428cb7d3f68143a70.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/environment/Game Over/gameover_screen.png"
-dest_files=["res://.godot/imported/gameover_screen.png-c4873253aac6e9909cfd75ee4d8da828.ctex"]
+source_file="res://images/Win Screen/winscreen.png"
+dest_files=["res://.godot/imported/winscreen.png-2fc2e65b75d6883428cb7d3f68143a70.ctex"]
 
 [params]
 

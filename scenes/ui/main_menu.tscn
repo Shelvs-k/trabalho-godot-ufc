@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://b5mcrq0ihw327"]
+
+[ext_resource type="Script" uid="uid://c6gmrscbksg3h" path="res://scripts/ui/main_menu.gd" id="1_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://of1u7afrnugm" path="res://images/Start Menu/main-menu.png" id="1_sl1te"]
+[ext_resource type="AudioStream" uid="uid://ccsscnlvc88we" path="res://audio/BGM/Main Menu/The Space Shrine Maiden Appears.mp3" id="2_fe2o3"]
+[ext_resource type="AudioStream" uid="uid://pmftobuvgoxh" path="res://audio/SFX/confirm-sfx.mp3" id="4_x2yvf"]
+[ext_resource type="AudioStream" uid="uid://crtoqd1d4u0ni" path="res://audio/SFX/select-sfx.mp3" id="5_uhagc"]
+
+[sub_resource type="Animation" id="Animation_fe2o3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Créditos/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Créditos/Label2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Créditos/Label3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("InterfaceMenu:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1g8jr"]
+resource_name = "intro"
+length = 13.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Créditos/Label:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.08, 3.3666666, 6.133333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Créditos/Label2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3.4, 6.1, 9.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Créditos/Label3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(6.5, 9.115509, 12.933333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(12.179944, 13, 13.257871),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("InterfaceMenu:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(12.9532385, 13.257871),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1kxf"]
+_data = {
+&"RESET": SubResource("Animation_fe2o3"),
+&"intro": SubResource("Animation_1g8jr")
+}
+
+[node name="Start Menu" type="Control" unique_id=434716165]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1g8jr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=633035995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Créditos" type="VBoxContainer" parent="." unique_id=874046548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -355.0
+offset_top = -197.0
+offset_right = 355.0
+offset_bottom = 197.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Créditos" unique_id=481707893]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Shelvs-Dev"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Créditos" unique_id=2052833529]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Esse jogo não está afiliado aos jogos
+originais de Touhou"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Créditos" unique_id=1026160857]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Espero que se divirta!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InterfaceMenu" type="Control" parent="." unique_id=1188148995]
+modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="InterfaceMenu" unique_id=2096716166]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_sl1te")
+expand_mode = 1
+
+[node name="Botões" type="VBoxContainer" parent="InterfaceMenu" unique_id=1597804520]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -321.0
+offset_top = -492.0
+offset_right = 321.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Jogar" type="Button" parent="InterfaceMenu/Botões" unique_id=1221448374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Jogar"
+
+[node name="Sair" type="Button" parent="InterfaceMenu/Botões" unique_id=1228620811]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Sair"
+
+[node name="Menu Inicial" type="AudioStreamPlayer" parent="." unique_id=1397113366]
+stream = ExtResource("2_fe2o3")
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440637068]
+libraries/ = SubResource("AnimationLibrary_m1kxf")
+
+[node name="SomClique" type="AudioStreamPlayer" parent="." unique_id=1389048924]
+stream = ExtResource("4_x2yvf")
+
+[node name="SomHover" type="AudioStreamPlayer" parent="." unique_id=1690731812]
+stream = ExtResource("5_uhagc")
+
+[connection signal="mouse_entered" from="InterfaceMenu/Botões/Jogar" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="InterfaceMenu/Botões/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="mouse_entered" from="InterfaceMenu/Botões/Sair" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="InterfaceMenu/Botões/Sair" to="." method="_on_sair_pressed"]

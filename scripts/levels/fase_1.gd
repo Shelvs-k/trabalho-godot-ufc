@@ -282,7 +282,7 @@ func _finalizar_batalha() -> void:
 	# Esconde a interface do miniboss.
 	camada_barra_boss.hide()
 
-	_transicionar_para_musica_normal()
+	get_tree().change_scene_to_file("res://scenes/ui/win_screen.tscn")
 
 
 # Retorna gradualmente à câmera e à velocidade normais.

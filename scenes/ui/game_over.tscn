@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c62n8btnshx6e"]
 
-[ext_resource type="Texture2D" uid="uid://cwocdlcuval5d" path="res://sprites/environment/Game Over/gameover_screen.png" id="1_60xr3"]
 [ext_resource type="AudioStream" uid="uid://6a6i44w4y8s1" path="res://audio/BGM/GameOver/[Touhou 10] Player's Score (Recreation) - Artifex.mp3" id="2_fu4wh"]
+[ext_resource type="Texture2D" uid="uid://cwocdlcuval5d" path="res://images/Game Over/gameover_screen.png" id="2_x6o8e"]
 [ext_resource type="Script" uid="uid://c5co6te3hbgeo" path="res://scripts/ui/game_over.gd" id="3_script"]
 
 [node name="GameOver" type="Control" unique_id=173866592]
@@ -22,7 +22,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_60xr3")
+texture = ExtResource("2_x6o8e")
 expand_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=835454621]

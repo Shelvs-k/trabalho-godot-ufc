@@ -86,7 +86,7 @@ func adicionar_poder(quantidade: float) -> void:
 	if is_equal_approx(poder, poder_anterior):
 		return
 	poder_alterado.emit(poder)
-	if floori(poder) > floori(poder_anterior):
+	if floori(poder) + 0.0001 > floori(poder_anterior) + 0.0001:
 		_tocar_som(SOM_PODER)
 
 func zerar_poder() -> void:

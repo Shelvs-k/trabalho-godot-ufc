@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ccsscnlvc88we"
+path="res://.godot/imported/The Space Shrine Maiden Appears.mp3-4e723907cc89f3f7ff9fff25a6632859.mp3str"
+
+[deps]
+
+source_file="res://audio/BGM/Main Menu/The Space Shrine Maiden Appears.mp3"
+dest_files=["res://.godot/imported/The Space Shrine Maiden Appears.mp3-4e723907cc89f3f7ff9fff25a6632859.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
