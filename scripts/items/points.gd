@@ -1,10 +1,10 @@
 extends Node2D
 
 @export var quantidade: int = 100
-@export var velocidade_inicial: float = 250.0
-@export var velocidade_maxima: float = 3000.0
-@export var multiplicador_distancia: float = 1.5
-@export var aceleracao: float = 2200.0
+@export var velocidade_inicial: float = 400.0
+@export var velocidade_maxima: float = 5000.0
+@export var multiplicador_distancia: float = 4.0
+@export var aceleracao: float = 3000.0
 @export var tempo_espera: float = 0.2
 
 var jogador: Node2D
