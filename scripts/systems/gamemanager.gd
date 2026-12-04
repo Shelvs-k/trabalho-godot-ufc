@@ -56,7 +56,9 @@ func perder_vida() -> void:
 	if vidas <= 0:
 		return
 	vidas -= 1
+	poder = 0
 	vidas_alteradas.emit(vidas)
+	poder_alterado.emit(poder)
 	if vidas == 0:
 		game_over.emit()
 	else:
@@ -147,6 +149,7 @@ func reiniciar_jogo() -> void:
 	bombas = BOMBAS_INICIAIS
 	proxima_vida_extra = PONTOS_POR_VIDA
 	ofudas = 0
+	poder = 0
 
 	ultimo_checkpoint = Vector2.ZERO
 	checkpoint_ativado = false
@@ -159,6 +162,7 @@ func reiniciar_jogo() -> void:
 	pontuacao_alterada.emit(pontuacao)
 	vidas_alteradas.emit(vidas)
 	bombas_alteradas.emit(bombas)
+	poder_alterado.emit(poder)
 
 func processar_item(
 	item: Item,

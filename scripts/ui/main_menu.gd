@@ -11,7 +11,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func _on_mouse_entered() -> void:
-	som_hover.play()
+	if not $"InterfaceMenu/Botões/Jogar".disabled and not $"InterfaceMenu/Botões/Sair".disabled:
+		som_hover.play()
 
 func _on_jogar_pressed() -> void:
 	som_clique.play()
