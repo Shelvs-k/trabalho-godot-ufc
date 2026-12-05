@@ -360,22 +360,9 @@ tile_map_data = PackedByteArray("AAAZABAAAAADAAIAAAAZAA8AAAADAAEAAAAZAA4AAAADAAE
 tile_set = SubResource("TileSet_puiwa")
 
 [node name="Reimu" parent="." unique_id=1559367311 instance=ExtResource("1_1ocf6")]
-position = Vector2(536, 660)
+position = Vector2(418, 577)
 collision_layer = 2
 speed = 400.0
-run_multiplier = null
-jump_release_velocity_ratio = null
-tempo_coyote = null
-dash_brake_rate = null
-margem_resgate_inferior = null
-duracao_resgate_aereo = null
-impulso_vertical_resgate = null
-vida_maxima = null
-tempo_invulnerabilidade = null
-knockback_horizontal = null
-knockback_vertical = null
-knockback_friction = null
-dano_ataque = null
 
 [node name="Inimigos" type="Node2D" parent="." unique_id=978079920]
 
