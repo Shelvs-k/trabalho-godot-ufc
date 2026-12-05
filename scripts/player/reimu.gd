@@ -105,6 +105,7 @@ var morte_em_progresso: bool = false
 var spell_card_ativa: bool = false
 var spell_card_gravidade_ativa: bool = false
 var tween_piscada: Tween
+var controles_bloqueados: bool = false
 
 
 func _ready() -> void:
@@ -138,7 +139,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		return
 
-	if Input.is_action_just_pressed("spell"):
+	if Input.is_action_just_pressed("spell") and not controles_bloqueados:
 		_tentar_ativar_spell_card()
 	if spell_card_ativa:
 		velocity.x = 0.0
@@ -151,8 +152,10 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var currentAnim: String
-	var direction = Input.get_axis("left", "right")
-	var correndo = Input.is_action_pressed("run") and direction != 0
+	var direction = 0.0
+	if not controles_bloqueados:
+		direction = Input.get_axis("left", "right")
+	var correndo = Input.is_action_pressed("run") and direction != 0 and not controles_bloqueados
 	_atualizar_resgate_aereo(delta)
 	_atualizar_watchdog_acao(delta)
 	if not is_on_floor() and correndo_frame_anterior and not correndo:
@@ -175,7 +178,7 @@ func _physics_process(delta: float) -> void:
 			invulneravel = spell_card_ativa
 
 	# Entrada de ataque
-	if not resgate_aereo_ativo and Input.is_action_just_pressed("attack"):
+	if not resgate_aereo_ativo and Input.is_action_just_pressed("attack") and not controles_bloqueados:
 		if estadoAnimacao in [EstadoAnim.ATTACK_01, EstadoAnim.ATTACK_02]:
 			combo_pendente = true
 
@@ -224,6 +227,7 @@ func _physics_process(delta: float) -> void:
 			estadoAnimacao = EstadoAnim.DASH_S
 
 	# Movimento horizontal
+	var estado_do_dash = dash_brake_rate
 	if resgate_aereo_ativo:
 		velocity.x = -direction * speed
 		velocity.y = -impulso_vertical_resgate
@@ -236,6 +240,10 @@ func _physics_process(delta: float) -> void:
 
 	elif freando_dash or freando_no_ar:
 		var velocidade_alvo = 0.0
+		var taxa_frenagem = estado_do_dash
+
+		if freando_no_ar:
+			taxa_frenagem *= 0.5
 
 		if direction != 0 and signf(velocity.x) == signf(-direction):
 			velocidade_alvo = -direction * speed
@@ -243,7 +251,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(
 			velocity.x,
 			velocidade_alvo,
-			dash_brake_rate * delta
+			taxa_frenagem * delta
 		)
 
 		if is_zero_approx(velocity.x) or is_equal_approx(velocity.x, velocidade_alvo):
@@ -276,7 +284,7 @@ func _physics_process(delta: float) -> void:
 	if not resgate_aereo_ativo and not recebendo_hit:
 		if Input.is_action_just_pressed("jump") and (
 			is_on_floor() or tempo_coyote_restante > 0.0
-		):
+		) and not controles_bloqueados:
 			if atacando:
 				combo_pendente = false
 				tempo_limite_acao = 0.0
