@@ -109,6 +109,7 @@ var controles_bloqueados: bool = false
 
 
 func _ready() -> void:
+	controles_bloqueados = false
 	vida = vida_maxima
 	jogador_sfx = AudioStreamPlayer.new()
 	add_child(jogador_sfx)
@@ -770,6 +771,7 @@ func _ao_perder_vida() -> void:
 	if morte_em_progresso:
 		return
 	morte_em_progresso = true
+	controles_bloqueados = true
 	velocity = Vector2.ZERO
 	combo_pendente = false
 	tempo_limite_acao = 0.0
@@ -789,6 +791,7 @@ func _ao_perder_vida() -> void:
 	modulate.a = 0.0
 	await get_tree().create_timer(1.5).timeout
 	global_position = GameManager.obter_ponto_respawn()
+	controles_bloqueados = false
 	resgate_aereo_disponivel = true
 	velocity = Vector2.ZERO
 	vida = vida_maxima

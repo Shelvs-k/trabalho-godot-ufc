@@ -57,8 +57,10 @@ func perder_vida() -> void:
 		return
 	vidas -= 1
 	poder = 0
+	bombas = 1
 	vidas_alteradas.emit(vidas)
 	poder_alterado.emit(poder)
+	bombas_alteradas.emit(bombas)
 	if vidas == 0:
 		game_over.emit()
 	else:
