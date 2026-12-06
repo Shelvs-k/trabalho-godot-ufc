@@ -1,104 +1,168 @@
 [gd_scene format=3 uid="uid://db17cqo18u7bm"]
 
 [ext_resource type="Script" uid="uid://cf6isxtdmkvn2" path="res://scripts/ui/hud.gd" id="1_hud"]
-[ext_resource type="Texture2D" uid="uid://bsiew42q4lwtk" path="res://sprites/environment/Health Bar/health_bar_002.png" id="2_bo48s"]
-[ext_resource type="Texture2D" uid="uid://iwgbha6ob5ku" path="res://sprites/environment/Health Bar/health_bar_001.png" id="3_8qguk"]
+[ext_resource type="Texture2D" uid="uid://dxtll41f63y0p" path="res://sprites/environment/HUD/heart.png" id="2_hqnrr"]
+[ext_resource type="Texture2D" uid="uid://87vm5gnsblyx" path="res://sprites/environment/HUD/star.png" id="3_8qguk"]
+[ext_resource type="Shader" uid="uid://bqgevatebsush" path="res://shaders/ui/hud.gdshader" id="3_bo48s"]
+[ext_resource type="Texture2D" uid="uid://8yaxvevvi6h2" path="res://sprites/environment/HUD/power.png" id="4_oj5la"]
+[ext_resource type="Texture2D" uid="uid://c5poutbdw73st" path="res://sprites/environment/HUD/points.png" id="5_gss2c"]
 
 [sub_resource type="SystemFont" id="SystemFont_bo48s"]
 subpixel_positioning = 0
 multichannel_signed_distance_field = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("3_bo48s")
+shader_parameter/opacity = 0.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1667389072]
 script = ExtResource("1_hud")
 
 [node name="Interface" type="Control" parent="." unique_id=1043007268]
 layout_mode = 3
-anchors_preset = 0
-offset_left = 4.0
-offset_top = -2.0
-offset_right = 192.82849
-offset_bottom = 105.16758
-scale = Vector2(10.115, 10.115)
-
-[node name="BarraVida" type="TextureProgressBar" parent="Interface" unique_id=2141390181]
-texture_filter = 1
-layout_mode = 0
-offset_left = 5.2397423
-offset_top = 5.042016
-offset_right = 39.239742
-offset_bottom = 10.042016
-mouse_filter = 2
-max_value = 5.0
-value = 5.0
-texture_under = ExtResource("2_bo48s")
-texture_progress = ExtResource("3_8qguk")
-
-[node name="Pontuacao" type="Label" parent="Interface" unique_id=53855498]
-layout_mode = 0
-offset_left = 161.83885
-offset_top = 0.19772616
-offset_right = 295.2497
-offset_bottom = 50.197727
-scale = Vector2(0.2, 0.2)
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
-theme_override_font_sizes/font_size = 36
-horizontal_alignment = 2
-
-[node name="Vidas" type="Label" parent="Interface" unique_id=521374691]
-layout_mode = 0
-offset_left = 7.4147305
-offset_top = 9.589719
-offset_right = 140.82558
-offset_bottom = 59.589718
-scale = Vector2(0.1, 0.1)
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
-theme_override_font_sizes/font_size = 36
-horizontal_alignment = 2
-
-[node name="Bombas" type="Label" parent="Interface" unique_id=2142341598]
-layout_mode = 0
-offset_left = 7.4147305
-offset_top = 15.5
-offset_right = 140.82558
-offset_bottom = 65.5
-scale = Vector2(0.1, 0.1)
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
-theme_override_font_sizes/font_size = 36
-horizontal_alignment = 2
-
-[node name="Power" type="Label" parent="Interface" unique_id=845631534]
-layout_mode = 0
-offset_left = 7.41473
-offset_top = 21.926117
-offset_right = 140.82558
-offset_bottom = 71.92612
-scale = Vector2(0.1, 0.1)
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
-theme_override_font_sizes/font_size = 36
-horizontal_alignment = 2
-
-[node name="AvisoVidaBaixa" type="Label" parent="." unique_id=436797914]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -150.0
-offset_top = 30.0
-offset_right = 150.0
-offset_bottom = 76.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.05, 0.05, 1)
-theme_override_font_sizes/font_size = 32
-text = "VIDA BAIXA"
-horizontal_alignment = 1
-vertical_alignment = 1
+grow_vertical = 2
 
-[node name="MensagemItem" type="Label" parent="." unique_id=616554285]
-modulate = Color(1, 1, 1, 0)
-offset_left = 860.0
-offset_top = 900.0
-offset_right = 1060.0
-offset_bottom = 945.0
+[node name="HP" type="HBoxContainer" parent="Interface" unique_id=1031468535]
+layout_mode = 0
+offset_left = 42.47
+offset_top = 35.0
+offset_right = 403.47
+offset_bottom = 101.0
+alignment = 1
+
+[node name="Coracao" type="TextureRect" parent="Interface/HP" unique_id=184719882]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+expand_mode = 2
+
+[node name="Coracao2" type="TextureRect" parent="Interface/HP" unique_id=1129169139]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+expand_mode = 2
+
+[node name="Coracao3" type="TextureRect" parent="Interface/HP" unique_id=189633778]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+expand_mode = 2
+
+[node name="Coracao4" type="TextureRect" parent="Interface/HP" unique_id=1977680461]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+expand_mode = 2
+
+[node name="Coracao5" type="TextureRect" parent="Interface/HP" unique_id=518443057]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("2_hqnrr")
+expand_mode = 2
+
+[node name="Vidas" type="Label" parent="Interface/HP" unique_id=80135210]
+layout_mode = 2
 theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Bombas" type="HBoxContainer" parent="Interface" unique_id=910077626]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = 401.0
+offset_bottom = 156.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Bomba" type="TextureRect" parent="Interface/Bombas" unique_id=292281102]
+layout_mode = 2
+texture = ExtResource("3_8qguk")
+expand_mode = 2
+
+[node name="Bomba2" type="TextureRect" parent="Interface/Bombas" unique_id=2053496279]
+layout_mode = 2
+texture = ExtResource("3_8qguk")
+expand_mode = 2
+
+[node name="Bomba3" type="TextureRect" parent="Interface/Bombas" unique_id=295064874]
+layout_mode = 2
+texture = ExtResource("3_8qguk")
+expand_mode = 2
+
+[node name="Bomba4" type="TextureRect" parent="Interface/Bombas" unique_id=177567591]
+layout_mode = 2
+texture = ExtResource("3_8qguk")
+expand_mode = 2
+
+[node name="Power" type="HBoxContainer" parent="Interface" unique_id=1130824812]
+layout_mode = 0
+offset_left = 1631.0
+offset_top = 110.0
+offset_right = 1919.0
+offset_bottom = 160.00009
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="Interface/Power" unique_id=1952019152]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_oj5la")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Valor" type="Label" parent="Interface/Power" unique_id=845631534]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_bo48s")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 2
+
+[node name="Points" type="HBoxContainer" parent="Interface" unique_id=1875669481]
+layout_mode = 0
+offset_left = 1631.0
+offset_top = 35.0
+offset_right = 1919.0
+offset_bottom = 85.0
+alignment = 1
+
+[node name="Icone" type="TextureRect" parent="Interface/Points" unique_id=1827002239]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_gss2c")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Valor" type="Label" parent="Interface/Points" unique_id=849852340]
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_bo48s")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 2
+
+[node name="MensagemItem" type="HBoxContainer" parent="." unique_id=2041996077]
+modulate = Color(1, 1, 1, 0)
+offset_left = 697.0
+offset_top = 900.0
+offset_right = 1223.0
+offset_bottom = 945.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="IconeItem" type="TextureRect" parent="MensagemItem" unique_id=798129609]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TextoItem" type="Label" parent="MensagemItem" unique_id=204992308]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="VinhetaVidaBaixa" type="ColorRect" parent="." unique_id=1589827389]
+visible = false
+material = SubResource("ShaderMaterial_4kxuq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

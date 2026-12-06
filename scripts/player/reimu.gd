@@ -532,7 +532,7 @@ func _tocar_som_variado(sons: Array[AudioStream]) -> void:
 	if sons.is_empty():
 		return
 	jogador_sfx.stream = sons.pick_random()
-	jogador_sfx.volume_db = -5
+	jogador_sfx.bus = "SFX"
 	jogador_sfx.play()
 
 
@@ -789,14 +789,14 @@ func _ao_perder_vida() -> void:
 	jogador_sfx.play()
 	animReimu.stop()
 	modulate.a = 0.0
+	vida = vida_maxima
+	vida_atualizada.emit(vida, vida_maxima)
+	_atualizar_alerta_vida_baixa()
 	await get_tree().create_timer(1.5).timeout
 	global_position = GameManager.obter_ponto_respawn()
 	controles_bloqueados = false
 	resgate_aereo_disponivel = true
 	velocity = Vector2.ZERO
-	vida = vida_maxima
-	vida_atualizada.emit(vida, vida_maxima)
-	_atualizar_alerta_vida_baixa()
 	morte_em_progresso = false
 	invulneravel = true
 	tempo_invulneravel = maxf(tempo_invulneravel, 2.0)

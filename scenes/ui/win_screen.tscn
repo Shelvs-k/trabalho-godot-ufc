@@ -28,6 +28,7 @@ expand_mode = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=835454621]
 stream = ExtResource("3_viy0t")
 autoplay = true
+bus = &"Music"
 
 [node name="Botoes" type="VBoxContainer" parent="." unique_id=491996343]
 layout_mode = 0

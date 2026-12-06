@@ -11,7 +11,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Créditos/Label:modulate")
+tracks/0/path = NodePath("Apresentação/Label:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -23,7 +23,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Créditos/Label2:modulate")
+tracks/1/path = NodePath("Apresentação/Label2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -35,7 +35,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Créditos/Label3:modulate")
+tracks/2/path = NodePath("Apresentação/Label3:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -99,7 +99,7 @@ length = 13.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Créditos/Label:modulate")
+tracks/0/path = NodePath("Apresentação/Label:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -111,11 +111,11 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Créditos/Label2:modulate")
+tracks/1/path = NodePath("Apresentação/Label2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(3.4, 6.1, 9.1),
+"times": PackedFloat32Array(3.4, 6.1, 9.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -123,14 +123,14 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Créditos/Label3:modulate")
+tracks/2/path = NodePath("Apresentação/Label3:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(6.5, 9.115509, 12.933333),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(6.266667, 9.2, 11.662311, 11.9, 12.169083, 12.176448, 12.301697, 12.30794, 12.409724, 12.415967, 12.520055, 12.526298, 12.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0.7395972), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -139,7 +139,7 @@ tracks/3/path = NodePath("ColorRect:color")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(12.179944, 13, 13.257871),
+"times": PackedFloat32Array(12.6, 13, 13.257871),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -205,7 +205,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Créditos" type="VBoxContainer" parent="." unique_id=874046548]
+[node name="Apresentação" type="VBoxContainer" parent="." unique_id=874046548]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -220,7 +220,7 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="Créditos" unique_id=481707893]
+[node name="Label" type="Label" parent="Apresentação" unique_id=481707893]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 54
@@ -228,7 +228,7 @@ text = "Shelvs-Dev"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label2" type="Label" parent="Créditos" unique_id=2052833529]
+[node name="Label2" type="Label" parent="Apresentação" unique_id=2052833529]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 54
@@ -237,7 +237,7 @@ originais de Touhou"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="Créditos" unique_id=1026160857]
+[node name="Label3" type="Label" parent="Apresentação" unique_id=1026160857]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 54
@@ -286,6 +286,11 @@ theme_override_font_sizes/font_size = 54
 disabled = true
 text = "Jogar"
 
+[node name="Configurações" type="Button" parent="InterfaceMenu/Botões" unique_id=1829789672]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Configurações"
+
 [node name="Sair" type="Button" parent="InterfaceMenu/Botões" unique_id=1228620811]
 layout_mode = 2
 theme_override_font_sizes/font_size = 54
@@ -295,17 +300,24 @@ text = "Sair"
 [node name="Menu Inicial" type="AudioStreamPlayer" parent="." unique_id=1397113366]
 stream = ExtResource("2_fe2o3")
 autoplay = true
+bus = &"Music"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440637068]
 libraries/ = SubResource("AnimationLibrary_m1kxf")
 
 [node name="SomClique" type="AudioStreamPlayer" parent="." unique_id=1389048924]
 stream = ExtResource("4_x2yvf")
+volume_db = 5.0
+bus = &"SFX"
 
 [node name="SomHover" type="AudioStreamPlayer" parent="." unique_id=1690731812]
 stream = ExtResource("5_uhagc")
+volume_db = 5.0
+bus = &"SFX"
 
 [connection signal="mouse_entered" from="InterfaceMenu/Botões/Jogar" to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="InterfaceMenu/Botões/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="mouse_entered" from="InterfaceMenu/Botões/Configurações" to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="InterfaceMenu/Botões/Configurações" to="." method="_on_configurações_pressed"]
 [connection signal="mouse_entered" from="InterfaceMenu/Botões/Sair" to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="InterfaceMenu/Botões/Sair" to="." method="_on_sair_pressed"]

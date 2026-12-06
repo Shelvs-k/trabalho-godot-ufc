@@ -1,0 +1,238 @@
+[gd_scene format=3 uid="uid://b4qibbhpfn5y7"]
+
+[ext_resource type="Script" uid="uid://ctuslncorgjwi" path="res://scripts/ui/controls.gd" id="1_fp6ub"]
+
+[sub_resource type="Animation" id="Animation_fp6ub"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wqeuo"]
+resource_name = "abrir"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.1, 1),
+"transitions": PackedFloat32Array(2.2973971, 2.2973971),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_l7mrp"]
+resource_name = "fechar"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Container:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.26794338, 0.26794338),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wrk7y"]
+_data = {
+&"RESET": SubResource("Animation_fp6ub"),
+&"abrir": SubResource("Animation_wqeuo"),
+&"fechar": SubResource("Animation_l7mrp")
+}
+
+[node name="Keymaps" type="Control" unique_id=114321594]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fp6ub")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=90020699]
+libraries/ = SubResource("AnimationLibrary_wrk7y")
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=1274380079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Container" unique_id=1398978779]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Mapa de Controles"
+horizontal_alignment = 1
+
+[node name="Separador" type="HSeparator" parent="Container" unique_id=1599131304]
+layout_mode = 2
+
+[node name="ListaComandos" type="VBoxContainer" parent="Container" unique_id=324174053]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Movimentação" type="HBoxContainer" parent="Container/ListaComandos" unique_id=616219438]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Ação" type="Label" parent="Container/ListaComandos/Movimentação" unique_id=1878200142]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Andar"
+
+[node name="Teclas" type="HBoxContainer" parent="Container/ListaComandos/Movimentação" unique_id=2072147775]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(46.5, 0)
+alignment = 1
+
+[node name="A" type="PanelContainer" parent="Container/ListaComandos/Movimentação/Teclas" unique_id=406650931]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Movimentação/Teclas/A" unique_id=39802345]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "A"
+
+[node name="D" type="PanelContainer" parent="Container/ListaComandos/Movimentação/Teclas" unique_id=570686817]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(30.505, 0)
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Movimentação/Teclas/D" unique_id=1838820140]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "D"
+
+[node name="Pular" type="HBoxContainer" parent="Container/ListaComandos" unique_id=1638403028]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Ação" type="Label" parent="Container/ListaComandos/Pular" unique_id=93556141]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Pular"
+
+[node name="Teclas" type="HBoxContainer" parent="Container/ListaComandos/Pular" unique_id=206999652]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(46.5, 0)
+alignment = 1
+
+[node name="W" type="PanelContainer" parent="Container/ListaComandos/Pular/Teclas" unique_id=357701648]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Pular/Teclas/W" unique_id=1114451389]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "W"
+
+[node name="Espaço" type="PanelContainer" parent="Container/ListaComandos/Pular/Teclas" unique_id=236604981]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(30.505, 0)
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Pular/Teclas/Espaço" unique_id=721129998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Espaço"
+
+[node name="Corrida" type="HBoxContainer" parent="Container/ListaComandos" unique_id=1913605368]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Ação" type="Label" parent="Container/ListaComandos/Corrida" unique_id=1953879772]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Corrida"
+
+[node name="Teclas" type="HBoxContainer" parent="Container/ListaComandos/Corrida" unique_id=1375537178]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(46.5, 0)
+alignment = 1
+
+[node name="Shift" type="PanelContainer" parent="Container/ListaComandos/Corrida/Teclas" unique_id=247026347]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Corrida/Teclas/Shift" unique_id=1374500211]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Shift"
+
+[node name="Atacar" type="HBoxContainer" parent="Container/ListaComandos" unique_id=556356560]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Ação" type="Label" parent="Container/ListaComandos/Atacar" unique_id=310858589]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Atacar"
+
+[node name="Teclas" type="HBoxContainer" parent="Container/ListaComandos/Atacar" unique_id=270233779]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(46.5, 0)
+alignment = 1
+
+[node name="Mouse esquerdo" type="PanelContainer" parent="Container/ListaComandos/Atacar/Teclas" unique_id=311058913]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Atacar/Teclas/Mouse esquerdo" unique_id=1547311165]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "LMB"
+
+[node name="Spell Card" type="HBoxContainer" parent="Container/ListaComandos" unique_id=1564915489]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Ação" type="Label" parent="Container/ListaComandos/Spell Card" unique_id=2104620788]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Spell Card"
+
+[node name="Teclas" type="HBoxContainer" parent="Container/ListaComandos/Spell Card" unique_id=1253952522]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(46.5, 0)
+alignment = 1
+
+[node name="RMB" type="PanelContainer" parent="Container/ListaComandos/Spell Card/Teclas" unique_id=261441762]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Container/ListaComandos/Spell Card/Teclas/RMB" unique_id=386543214]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "RMB"
+
+[node name="Voltar" type="Button" parent="Container" unique_id=1888584133]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_position = Vector2(0, 69.115)
+theme_override_font_sizes/font_size = 64
+text = "Voltar"

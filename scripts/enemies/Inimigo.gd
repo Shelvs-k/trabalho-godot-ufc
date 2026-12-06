@@ -16,6 +16,7 @@ const SONS_DANO: Array[AudioStream] = [
 @export var knockback_horizontal: float = 250.0
 @export var knockback_vertical: float = 150.0
 @export var gravidade: float = 980.0
+const INDICADOR_DANO = preload("res://scenes/ui/indicador_dano.tscn")
 
 @export_group("Detecção")
 @export var distancia_deteccao: float = 500.0
@@ -183,11 +184,19 @@ func gerar_drops() -> void:
 			points.quantidade = min(50, quantidade_points - quantia_pontos)
 			quantia_pontos += 50
 
+func mostrar_indicador_dano(valor: int) -> void:
+	var indicador = INDICADOR_DANO.instantiate()
+	get_tree().current_scene.add_child(indicador)
+
+	indicador.global_position = global_position + Vector2(0, -40)
+	indicador.configurar(valor)
+
 func receber_dano(valor: int, origem: Vector2, atacante: Node = null) -> void:
 	if inimigo_morto or valor <= 0:
 		return
 	_tocar_som_dano()
 	vida = maxi(0, vida - valor)
+	mostrar_indicador_dano(valor)
 	if vida == 0:
 		morrer(atacante)
 		return
@@ -206,7 +215,7 @@ func _tocar_som_dano() -> void:
 	if GameManager.silenciar_sons_inimigos:
 		return
 	jogador_sfx.stream = SONS_DANO.pick_random()
-	jogador_sfx.volume_db = -5
+	jogador_sfx.bus = "SFX"
 	jogador_sfx.play()
 
 

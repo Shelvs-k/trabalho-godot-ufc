@@ -1,15 +1,13 @@
-# Touhou Project
-Feito por - ZUN
-
-# Jogo
-Feito por - Shelvs (Bolivar)
 Scripts - Codex
+
 Tools - Gemini
+
 BGM:
 	The World is Made in an Adorable Way - Touhou 19
 	Game Over - Touhou 10 Player Score Theme [Recreation] - Artiflex
 	Reverse Ideology [Recreation] (de Touhou 14) - Artiflex
 	The Space Shrine Maiden Appears - Touhou 15
+
 SFX:
 	Ataques e dano - Touhou Kobuto V
 	Itens, Powerup, Menu e Coleta - Touhou Project
@@ -23,3 +21,4 @@ Tilemaps - Sandstorm
 Parallax - kayillustrations
 Tela de Game Over - ChatGPT
 Tela do Menu Principal - ChatGPT
+Tela de Vitória - ChatGPT

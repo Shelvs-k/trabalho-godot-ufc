@@ -13,6 +13,7 @@ enum Tipo {
 @export var tipo: Tipo = Tipo.POWER
 @export var quantidade: float = 1.0
 @export var velocidade_atracao: float = 750.0
+@export var icone_coleta: Texture2D
 
 var atraindo: bool = false
 var jogador: Node2D = null

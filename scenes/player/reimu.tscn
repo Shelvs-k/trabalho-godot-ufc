@@ -741,6 +741,7 @@ shape = SubResource("RectangleShape2D_a7luw")
 
 [node name="AlertaVidaBaixa" type="AudioStreamPlayer" parent="." unique_id=449177475]
 stream = ExtResource("104_low_life")
+bus = &"SFX"
 
 [node name="TimerAlertaVidaBaixa" type="Timer" parent="." unique_id=369248583]
 

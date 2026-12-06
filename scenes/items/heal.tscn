@@ -51,6 +51,7 @@ radius = 137.09122
 collision_mask = 2
 script = ExtResource("1_0tohp")
 tipo = 1
+icone_coleta = ExtResource("2_0tohp")
 metadata/_custom_type_script = "uid://egbw4j6nrgf8"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=528213882]

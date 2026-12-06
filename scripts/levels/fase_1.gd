@@ -111,7 +111,7 @@ func _criar_jogador_musica_batalha() -> void:
 	musica_batalha = AudioStreamPlayer.new()
 	musica_batalha.name = "MusicaBatalha"
 	musica_batalha.stream = MUSICA_BATALHA
-	musica_batalha.volume_db = -40.0
+	musica_batalha.bus = "Music"
 
 	add_child(musica_batalha)
 
@@ -121,6 +121,7 @@ func _criar_som_morte_boss() -> void:
 	som_morte_boss = AudioStreamPlayer.new()
 	som_morte_boss.name = "SomMorteBoss"
 	som_morte_boss.stream = SOM_MORTE_BOSS
+	som_morte_boss.bus = "SFX"
 
 	add_child(som_morte_boss)
 
@@ -282,7 +283,7 @@ func _finalizar_batalha() -> void:
 	# Esconde a interface do miniboss.
 	camada_barra_boss.hide()
 
-	get_tree().change_scene_to_file("res://scenes/ui/win_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/credits.tscn")
 
 
 # Retorna gradualmente à câmera e à velocidade normais.

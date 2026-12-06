@@ -636,7 +636,7 @@ inimigo = ExtResource("6_puiwa")
 
 [node name="Items" type="Node2D" parent="." unique_id=459871090]
 
-[node name="Bomb" parent="Items" unique_id=1270765289 instance=ExtResource("23_cnh1q")]
+[node name="Bomb" parent="Items" unique_id=88031973 instance=ExtResource("23_cnh1q")]
 position = Vector2(7571, -1443)
 
 [node name="Heal" parent="Items" unique_id=792734818 instance=ExtResource("20_useg7")]
@@ -675,6 +675,7 @@ shape = SubResource("RectangleShape2D_4kxuq")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=88070874]
 stream = ExtResource("18_pm110")
 autoplay = true
+bus = &"Music"
 parameters/looping = false
 
 [node name="Ckeckpoints" type="Node2D" parent="." unique_id=1019795533]
@@ -705,51 +706,3 @@ position = Vector2(2152, 710)
 
 [node name="Giant Skeleton" parent="." unique_id=1452633362 instance=ExtResource("21_hq2km")]
 position = Vector2(56358.004, 161)
-
-[node name="Tutorial" type="Control" parent="." unique_id=1876623851]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Movimentos" type="Label" parent="Tutorial" unique_id=176411753]
-layout_mode = 0
-offset_left = 116.0
-offset_top = -31.0
-offset_right = 804.0
-offset_bottom = 491.0
-theme_override_font_sizes/font_size = 64
-text = "
-AD
-Para movimento
-Shift
-Para correr"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Pulo" type="Label" parent="Tutorial" unique_id=184418620]
-layout_mode = 0
-offset_left = 679.0
-offset_top = -123.0
-offset_right = 1367.0
-offset_bottom = 399.0
-theme_override_font_sizes/font_size = 64
-text = "
-W ou Espaço
-Para pular"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Ataque" type="Label" parent="Tutorial" unique_id=1349078954]
-layout_mode = 0
-offset_left = 1221.0
-offset_top = 16.0
-offset_right = 1909.0
-offset_bottom = 538.0
-theme_override_font_sizes/font_size = 64
-text = "LMB
-Para atacar
-RMB
-Para usar spell cards"
-horizontal_alignment = 1
-vertical_alignment = 1

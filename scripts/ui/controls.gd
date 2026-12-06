@@ -1,0 +1,25 @@
+extends Control
+
+signal controles_fechados
+
+@onready var anim = $AnimationPlayer
+@onready var botao_voltar: Button = $Container/Voltar
+
+var fechando: bool = false
+
+
+func _ready() -> void:
+	anim.play("abrir")
+	botao_voltar.pressed.connect(voltar_menu)
+
+
+func voltar_menu() -> void:
+	if fechando:
+		return
+
+	fechando = true
+	anim.play("fechar")
+	await anim.animation_finished
+
+	controles_fechados.emit()
+	queue_free()

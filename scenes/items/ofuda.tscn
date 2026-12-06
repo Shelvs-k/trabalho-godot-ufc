@@ -48,6 +48,7 @@ _data = {
 collision_mask = 2
 script = ExtResource("1_mwknh")
 tipo = 0
+icone_coleta = ExtResource("2_mwknh")
 metadata/_custom_type_script = "uid://egbw4j6nrgf8"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=528213882]

@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://bjcmgdbq7vt31"]
+
+[ext_resource type="Shader" uid="uid://i8c70b6ex1pg" path="res://shaders/ui/settings.gdshader" id="1_7pacj"]
+[ext_resource type="Script" uid="uid://b5kgh6sq87n6j" path="res://scripts/ui/settings.gd" id="1_h175o"]
+[ext_resource type="Texture2D" uid="uid://of1u7afrnugm" path="res://images/Start Menu/main-menu.png" id="2_h175o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("1_7pacj")
+shader_parameter/blur_radius = 0.0
+shader_parameter/samples = 5
+shader_parameter/brightness = 0.0
+shader_parameter/opacity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncfhn"]
+shader = ExtResource("1_7pacj")
+shader_parameter/blur_radius = 3.0000001425
+shader_parameter/samples = 5
+shader_parameter/brightness = 0.0
+shader_parameter/opacity = 1.0
+
+[sub_resource type="Animation" id="Animation_7pacj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:material:shader_parameter/blur_radius")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Configurações:material:shader_parameter/blur_radius")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0000001425]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:material:shader_parameter/brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Configurações:material:shader_parameter/opacity")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_h175o"]
+resource_name = "abrir"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:material:shader_parameter/blur_radius")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.50000016625]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Configurações:material:shader_parameter/blur_radius")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(3.138337, 3.138337),
+"update": 0,
+"values": [3.0000001425, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:material:shader_parameter/brightness")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.149999959625]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Configurações:material:shader_parameter/opacity")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ptynm"]
+resource_name = "fechar"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:material:shader_parameter/blur_radius")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.50000016625, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Configurações:material:shader_parameter/blur_radius")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.4829681, 3.138337),
+"update": 0,
+"values": [0.0, 3.0000001425]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:material:shader_parameter/brightness")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.149999959625, 4.7499999933364734e-08]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Configurações:material:shader_parameter/opacity")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.59460354, 0.59460354),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ptynm"]
+_data = {
+&"RESET": SubResource("Animation_7pacj"),
+&"abrir": SubResource("Animation_h175o"),
+&"fechar": SubResource("Animation_ptynm")
+}
+
+[node name="Configurações" type="Control" unique_id=1053059180]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h175o")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2086487128]
+texture_filter = 1
+material = SubResource("ShaderMaterial_4kxuq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_h175o")
+expand_mode = 1
+
+[node name="Configurações" type="Label" parent="." unique_id=29950925]
+material = SubResource("ShaderMaterial_ncfhn")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 167.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 84
+text = "Configurações"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Volume" type="VBoxContainer" parent="." unique_id=391297758]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 690.0
+offset_top = -1080.0
+offset_right = -690.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Volume Master" type="VBoxContainer" parent="Volume" unique_id=950584840]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Volume/Volume Master" unique_id=709172775]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Volume Master"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Volume/Volume Master" unique_id=799780398]
+layout_mode = 2
+value = 100.0
+
+[node name="Volume BGM" type="VBoxContainer" parent="Volume" unique_id=950009126]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Volume/Volume BGM" unique_id=1356089901]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Volume BGM"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Volume/Volume BGM" unique_id=1937046172]
+layout_mode = 2
+value = 100.0
+
+[node name="Volume SFX" type="VBoxContainer" parent="Volume" unique_id=830054264]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Volume/Volume SFX" unique_id=1690062608]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Volume SFX"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Volume/Volume SFX" unique_id=519660503]
+layout_mode = 2
+value = 100.0
+
+[node name="Botões" type="VBoxContainer" parent="." unique_id=1896832988]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -166.5
+offset_top = -299.99
+offset_right = 166.5
+offset_bottom = -64.989624
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Controles" type="Button" parent="Botões" unique_id=1096366768]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Controles
+"
+
+[node name="Voltar" type="Button" parent="Botões" unique_id=974133437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Voltar"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1736047100]
+libraries/ = SubResource("AnimationLibrary_ptynm")

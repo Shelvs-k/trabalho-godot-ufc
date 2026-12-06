@@ -8,3 +8,4 @@ script = ExtResource("1_spell")
 
 [node name="SomAtivacao" type="AudioStreamPlayer" parent="." unique_id=1874156933]
 stream = ExtResource("2_warning")
+bus = &"SFX"

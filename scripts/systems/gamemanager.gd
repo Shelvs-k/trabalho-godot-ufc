@@ -4,7 +4,12 @@ const SOM_PONTOS: AudioStream = preload("res://audio/SFX/itemcollect-sfx.mp3")
 const SOM_VIDA_EXTRA: AudioStream = preload("res://audio/SFX/life-get-sfx.mp3")
 const SOM_BOMBA: AudioStream = preload("res://audio/SFX/bomb-get-sfx.mp3")
 const SOM_PODER: AudioStream = preload("res://audio/SFX/powerup-sfx.mp3")
-var jogador_som_pontuacao: AudioStreamPlayer
+const CAMINHO_CONFIG: String = "user://settings.cfg"
+const BARRAMENTOS_AUDIO: Array[String] = [
+	"Master",
+	"Music",
+    "SFX"
+]
 
 const VIDAS_INICIAIS: int = 2
 const PONTOS_POR_VIDA: int = 10000
@@ -23,6 +28,7 @@ var ponto_inicial: Vector2
 var ponto_inicial_registrado: bool = false
 var silenciar_som_pontuacao: bool = false
 var silenciar_sons_inimigos: bool = false
+var jogador_som_pontuacao: AudioStreamPlayer
 
 var ofudas: int = 0
 
@@ -35,8 +41,10 @@ signal poder_alterado(novo_poder: float)
 signal mensagem_item(mensagem: String)
 
 func _ready() -> void:
+	carregar_configuracoes()
 	jogador_som_pontuacao = AudioStreamPlayer.new()
 	jogador_som_pontuacao.stream = SOM_PONTOS
+	jogador_som_pontuacao.bus = "SFX"
 	add_child(jogador_som_pontuacao)
 
 func adicionar_pontos(pontos: int) -> void:
@@ -202,17 +210,64 @@ func processar_item(
 	if aplicado:
 		match tipo:
 			Item.Tipo.OFUDA:
-				mensagem_item.emit("+1 DANO")
+				mensagem_item.emit(item.icone_coleta, "+1 DANO")
 			Item.Tipo.CURA:
-				mensagem_item.emit("+1 HP | +1 VIDA")
+				mensagem_item.emit(item.icone_coleta, "+1 HP | +1 VIDA")
 		item.queue_free()
 	else:
 		item.coletado = false
+
+func carregar_configuracoes() -> void:
+	var config := ConfigFile.new()
+	var erro := config.load(CAMINHO_CONFIG)
+
+	if erro != OK and erro != ERR_FILE_NOT_FOUND:
+		push_error("Erro ao carregar configurações.")
+		return
+
+	for nome_bus in BARRAMENTOS_AUDIO:
+		var indice := AudioServer.get_bus_index(nome_bus)
+
+		if indice == -1:
+			push_error("Barramento não encontrado: " + nome_bus)
+			continue
+
+		var volume: float = config.get_value(
+			"Audio",
+			nome_bus,
+			1.0
+		)
+
+		AudioServer.set_bus_volume_linear(
+			indice,
+			clampf(volume, 0.0, 1.0)
+		)
+
+	if erro == ERR_FILE_NOT_FOUND:
+		salvar_configuracoes()
+
+func salvar_configuracoes() -> void:
+	var config := ConfigFile.new()
+
+	for nome_bus in BARRAMENTOS_AUDIO:
+		var indice := AudioServer.get_bus_index(nome_bus)
+
+		if indice == -1:
+			continue
+
+		var volume := AudioServer.get_bus_volume_linear(indice)
+
+		config.set_value("Audio", nome_bus, volume)
+
+	var erro := config.save(CAMINHO_CONFIG)
+
+	if erro != OK:
+		push_error("Erro ao salvar configurações.")
 
 func _tocar_som(som: AudioStream) -> void:
 	var jogador_sfx := AudioStreamPlayer.new()
 	jogador_sfx.stream = som
 	jogador_sfx.finished.connect(jogador_sfx.queue_free)
-	jogador_sfx.volume_db = -10
+	jogador_sfx.bus = "SFX"
 	add_child(jogador_sfx)
 	jogador_sfx.play()
