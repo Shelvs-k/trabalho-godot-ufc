@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _novo_jogo() -> void:
 	GameManager.reiniciar_jogo()
-	get_tree().change_scene_to_file(CENA_PRINCIPAL)
+	await Transition.trocar_cena(CENA_PRINCIPAL)
 
 
 func _mostrar_creditos() -> void:

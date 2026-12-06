@@ -283,7 +283,7 @@ func _finalizar_batalha() -> void:
 	# Esconde a interface do miniboss.
 	camada_barra_boss.hide()
 
-	get_tree().change_scene_to_file("res://scenes/ui/credits.tscn")
+	await Transition.trocar_cena("res://scenes/ui/credits.tscn")
 
 
 # Retorna gradualmente à câmera e à velocidade normais.

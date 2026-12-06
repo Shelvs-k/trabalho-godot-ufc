@@ -29,7 +29,7 @@ func pular_creditos() -> void:
 		tween.tween_property($"Creditos iniciais", "modulate:a", 0, 2)
 	tween.tween_property(credits, "modulate:a", 0, 2)
 	await tween.finished
-	get_tree().change_scene_to_file("res://scenes/ui/win_screen.tscn")
+	await Transition.trocar_cena("res://scenes/ui/win_screen.tscn")
 
 func iniciar_creditos() -> void:
 	var tamanho = credits.get_line_count() * credits.get_line_height()
@@ -42,4 +42,4 @@ func iniciar_creditos() -> void:
 		60.0
 	)
 	await tween.finished
-	get_tree().change_scene_to_file("res://scenes/ui/win_screen.tscn")
+	await Transition.trocar_cena("res://scenes/ui/win_screen.tscn")

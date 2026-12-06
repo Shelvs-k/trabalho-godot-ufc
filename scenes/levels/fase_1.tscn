@@ -360,7 +360,7 @@ tile_map_data = PackedByteArray("AAAZABAAAAADAAIAAAAZAA8AAAADAAEAAAAZAA4AAAADAAE
 tile_set = SubResource("TileSet_puiwa")
 
 [node name="Reimu" parent="." unique_id=1559367311 instance=ExtResource("1_1ocf6")]
-position = Vector2(418, 577)
+position = Vector2(708, 626)
 collision_layer = 2
 speed = 400.0
 

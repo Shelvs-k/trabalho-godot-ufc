@@ -35,8 +35,8 @@ func _on_mouse_entered() -> void:
 		som_hover.play()
 
 func _on_jogar_pressed() -> void:
-	await apertar_botao()
-	get_tree().change_scene_to_file("res://scenes/levels/fase_1.tscn")
+	apertar_botao()
+	await Transition.trocar_cena("res://scenes/levels/fase_1.tscn")
 
 func _on_sair_pressed() -> void:
 	await apertar_botao()

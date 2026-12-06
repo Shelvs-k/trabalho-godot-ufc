@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://g65bakjyw1h1"]
 
-[ext_resource type="Script" uid="uid://v566thvjbae5" path="res://scenes/ui/win_screen.gd" id="1_xl2x5"]
+[ext_resource type="Script" uid="uid://v566thvjbae5" path="res://scripts/ui/win_screen.gd" id="1_xl2x5"]
 [ext_resource type="Texture2D" uid="uid://8cpuhx6ynstg" path="res://images/Win Screen/winscreen.png" id="2_xl2x5"]
 [ext_resource type="AudioStream" uid="uid://6a6i44w4y8s1" path="res://audio/BGM/GameOver/[Touhou 10] Player's Score (Recreation) - Artifex.mp3" id="3_viy0t"]
 
