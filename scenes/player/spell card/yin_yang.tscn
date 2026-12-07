@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cbq0hdadkubsd"]
+
+[ext_resource type="Shader" uid="uid://6wux0116avu0" path="res://shaders/ui/transition.gdshader" id="1_iei2a"]
+[ext_resource type="Script" uid="uid://bbkvjnl010faj" path="res://scripts/player/yin_yang.gd" id="2_fd1md"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("1_iei2a")
+shader_parameter/rect_size = Vector2(1920, 1080)
+shader_parameter/progress = 0.19600000931
+shader_parameter/rotation = 0.0
+shader_parameter/opacity = 1.0
+
+[node name="YinYang" type="ColorRect" unique_id=1429569265]
+material = SubResource("ShaderMaterial_4kxuq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fd1md")

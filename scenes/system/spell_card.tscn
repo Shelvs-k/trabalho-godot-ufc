@@ -2,10 +2,60 @@
 
 [ext_resource type="Script" uid="uid://b5kdr4ns8724g" path="res://scripts/player/spell_card.gd" id="1_spell"]
 [ext_resource type="AudioStream" uid="uid://nf4jgnr4cagh" path="res://audio/SFX/spellcard-warning-sfx.mp3" id="2_warning"]
+[ext_resource type="Shader" uid="uid://brxcgu4e366hj" path="res://shaders/player/spell_card.gdshader" id="3_dissy"]
+[ext_resource type="Shader" uid="uid://cv26btdc1ik3l" path="res://shaders/player/absorcao.gdshader" id="4_srpjx"]
 
-[node name="SpellCard" type="Node2D" unique_id=1527055051]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xm7q"]
+shader = ExtResource("3_dissy")
+shader_parameter/quantidade = 50.0
+shader_parameter/velocidade = 0.9
+shader_parameter/raio = 0.5
+shader_parameter/comprimento = 0.25
+shader_parameter/velocidade_subida = 0.9
+shader_parameter/altura_subida = 0.25
+shader_parameter/centro = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+shader = ExtResource("4_srpjx")
+shader_parameter/cor_energia = Color(1, 0.85, 0.45, 1)
+shader_parameter/progresso = 1.0
+shader_parameter/espessura = 0.035
+shader_parameter/intensidade = 2.5
+shader_parameter/velocidade_rotacao = 2.0
+shader_parameter/centro = Vector2(0.5, 0.5)
+
+[node name="SpellCard" type="Node2D" unique_id=452457834]
 script = ExtResource("1_spell")
 
 [node name="SomAtivacao" type="AudioStreamPlayer" parent="." unique_id=1874156933]
 stream = ExtResource("2_warning")
 bus = &"SFX"
+
+[node name="CamadaVisual" type="Control" parent="." unique_id=1432406099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Particulas" type="ColorRect" parent="CamadaVisual" unique_id=1494029879]
+material = SubResource("ShaderMaterial_3xm7q")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AbsorcaoEnergia" type="ColorRect" parent="CamadaVisual" unique_id=1067870765]
+material = SubResource("ShaderMaterial_4kxuq")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

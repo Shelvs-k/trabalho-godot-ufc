@@ -1,4 +1,3 @@
-
 extends Node2D
 class_name SpellCard
 
@@ -10,6 +9,14 @@ signal concluida
 @export var volume_silencio: float = -50.0
 @export var duracao_silencio: float = 0.8
 
+@export_group("Tremedeira da Spell Card")
+@export var intensidade_tremor: float = 20.0
+@export var duracao_tremor: float = 3.0
+
+var tremor_ativo: bool = false
+var tempo_tremor: float = 0.0
+var offset_original: Vector2
+
 var reimu
 var camera: Camera2D
 var musica: AudioStreamPlayer
@@ -18,9 +25,33 @@ var sprite: AnimatedSprite2D
 const SPELL_IMAGE: Texture2D = preload(
 	"res://sprites/player/attacks/spell card/spell_image.png"
 )
+const CENA_YIN_YANG = preload("res://scenes/player/spell card/yin_yang.tscn")
+const CENA_CIRCULO_MAGICO = preload("res://scenes/player/spell card/circulo_magico.tscn")
+
+const VELOCIDADE_MAX_EXTERNA := 0.6
+const VELOCIDADE_MAX_INTERMEDIARIA := -0.9
+const VELOCIDADE_MAX_CENTRAL := 1.2
+
+const DURACAO_ACELERACAO := 2.0
+const DURACAO_DESACELERACAO := 1.0
+
+var yin_yang: ColorRect
+var material_yin_yang: ShaderMaterial
+var circulo_magico: ColorRect
+var material_circulo: ShaderMaterial
+var material_explosao: ShaderMaterial
+var velocidade_externa := 1.0
+var velocidade_intermediaria := -3.0
+var velocidade_central := 2.0
+
+var angulo_externo := 0.0
+var angulo_intermediario := 0.0
+var angulo_central := 0.0
 
 var camada_imagem: CanvasLayer
 var imagem_spell: TextureRect
+@onready var particulas: ColorRect = $CamadaVisual/Particulas
+@onready var explosao: ColorRect = $CamadaVisual/AbsorcaoEnergia
 
 var zoom_original: Vector2
 var volume_original: float
@@ -29,11 +60,20 @@ var sobreposicao: ColorRect
 var z_index_original: int
 var z_relativo_original: bool
 
+@onready var absorcao: ColorRect = $CamadaVisual/AbsorcaoEnergia
 
 func _ready() -> void:
 	reimu = get_tree().get_first_node_in_group("player")
 
-	camera = reimu.get_node("Camera2D")
+	if reimu == null:
+		push_error("Reimu não encontrada no grupo player!")
+		return
+
+	camera = reimu.get_node_or_null("Camera2D")
+
+	if camera == null:
+		push_error("Camera2D não encontrada dentro da Reimu!")
+		return
 	sprite = reimu.animReimu
 
 	musica = get_tree().current_scene.get_node_or_null("AudioStreamPlayer")
@@ -45,10 +85,111 @@ func _ready() -> void:
 
 	await _iniciar_preparacao()
 
+func _configurar_explosao() -> void:
+	explosao.material = explosao.material.duplicate()
+	material_explosao = explosao.material as ShaderMaterial
+
+	material_explosao.set_shader_parameter("progresso", 0.0)
+	explosao.z_as_relative = false
+	explosao.z_index = 4090
+
+	explosao.modulate.a = 0.0
+	explosao.visible = true
+
+
+func _animar_explosao() -> void:
+	explosao.modulate.a = 1.0
+
+	var tween := create_tween()
+
+	tween.tween_method(
+		func(valor: float):
+			material_explosao.set_shader_parameter(
+				"progresso",
+				valor
+			),
+		0.0,
+		1.0,
+		0.9
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		explosao,
+		"modulate:a",
+		0.0,
+		0.15
+	)
+
+func _atualizar_centro_efeitos() -> void:
+	$CamadaVisual.position = Vector2(
+		-$CamadaVisual.size.x / 2.0,
+		-$CamadaVisual.size.y / 2.0
+	)
+
+	var posicao_reimu_tela = reimu.get_global_transform_with_canvas().origin
+
+	var posicao_local = (
+		explosao.get_global_transform_with_canvas().affine_inverse()
+		* posicao_reimu_tela
+	)
+
+	var centro_normalizado = posicao_local / explosao.size
+
+	material_explosao.set_shader_parameter(
+		"centro",
+		centro_normalizado
+	)
+
+	particulas.material.set_shader_parameter(
+		"centro",
+		centro_normalizado
+	)
+func _process(delta: float) -> void:
+	_atualizar_centro_efeitos()
+
+	if material_circulo != null:
+		angulo_externo += velocidade_externa * delta
+		angulo_intermediario += velocidade_intermediaria * delta
+		angulo_central += velocidade_central * delta
+
+		material_circulo.set_shader_parameter(
+			"rotation_externa",
+			angulo_externo
+		)
+
+		material_circulo.set_shader_parameter(
+			"rotation_intermediaria",
+			angulo_intermediario
+		)
+
+		material_circulo.set_shader_parameter(
+			"rotation",
+			angulo_central
+		)
+
+	if not tremor_ativo:
+		return
+
+	tempo_tremor += delta
+
+	var progresso := clampf(tempo_tremor / duracao_tremor, 0.0, 1.0)
+	var intensidade_atual := intensidade_tremor * (1.0 - progresso)
+
+	camera.offset = offset_original + Vector2(
+		randf_range(-intensidade_atual, intensidade_atual),
+		randf_range(-intensidade_atual, intensidade_atual)
+	)
+
+	if progresso >= 1.0:
+		tremor_ativo = false
+		camera.offset = offset_original
 
 func _iniciar_preparacao() -> void:
+	particulas.visible = false
 	# Aproxima a câmera e diminui a música.
 	var tween_inicio := create_tween().set_parallel(true)
+	_criar_sobreposicao()
+	_configurar_explosao()
 
 	tween_inicio.tween_property(
 		camera,
@@ -56,6 +197,12 @@ func _iniciar_preparacao() -> void:
 		zoom_original * zoom_spell,
 		duracao_zoom
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween_inicio.tween_property(
+	sobreposicao,
+	"color",
+	Color(0, 0, 0, 0.8),
+	0.25
+).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	if musica:
 		tween_inicio.tween_property(
@@ -64,6 +211,22 @@ func _iniciar_preparacao() -> void:
 			volume_silencio,
 			duracao_silencio
 		).set_trans(Tween.TRANS_SINE)
+	_criar_yin_yang()
+	_animar_yin_yang()
+	_criar_circulo_magico()
+	material_circulo.set_shader_parameter("opacity", 0.0)
+
+	var tween_circulo := create_tween().set_parallel(true)
+
+	tween_circulo.tween_method(
+		func(valor: float):
+			material_circulo.set_shader_parameter("opacity", valor),
+		0.0,
+		0.7,
+		DURACAO_ACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	_acelerar_circulo_magico()
 
 	# Espera a animação inicial terminar.
 	await sprite.animation_finished
@@ -74,38 +237,28 @@ func _iniciar_preparacao() -> void:
 
 	# Inicia a apresentação.
 	sprite.play("spell_l")
+	particulas.visible = true
+	particulas.z_as_relative = false
+	particulas.z_index = 4090
+	particulas.modulate.a = 0.0
+
+	var tween_particulas := create_tween()
+	tween_particulas.tween_property(
+		particulas,
+		"modulate:a",
+		1.0,
+		0.8
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_criar_clarao()
 	$SomAtivacao.play()
-
-	_criar_sobreposicao()
+	_iniciar_tremor()
 	_exibir_imagem_spell()
-
-	# Começa o escurecimento e a restauração da música imediatamente.
-	var tween_apresentacao := create_tween().set_parallel(true)
-
-	tween_apresentacao.tween_property(
-		sobreposicao,
-		"color",
-		Color(0, 0, 0, 0.8),
-		0.4
-	).set_trans(Tween.TRANS_SINE)
-
-	if musica:
-		tween_apresentacao.tween_property(
-			musica,
-			"volume_db",
-			volume_original,
-			0.6
-		).set_trans(Tween.TRANS_SINE)
 
 	# Garante que a animação continue em loop durante a cinemática.
 	sprite.sprite_frames.set_animation_loop("spell_l", true)
 
 	# Espera o som terminar.
 	await $SomAtivacao.finished
-
-	# Garante que todas as transições tenham terminado.
-	if tween_apresentacao.is_running():
-		await tween_apresentacao.finished
 
 	# Agora pode começar a finalização.
 	await _finalizar_spell_card()
@@ -126,7 +279,7 @@ func _exibir_imagem_spell() -> void:
 	imagem_spell.size = tamanho * 1.1
 
 	# Transparência inicial de 75%.
-	imagem_spell.modulate = Color(1, 1, 1, 0.45)
+	imagem_spell.modulate = Color(1, 1, 1, 0.85)
 
 	var tamanho_tela := get_viewport().get_visible_rect().size
 
@@ -153,6 +306,156 @@ func _exibir_imagem_spell() -> void:
 		0.7
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
+func _criar_yin_yang() -> void:
+	yin_yang = CENA_YIN_YANG.instantiate()
+	yin_yang.size = Vector2(1920, 1080)
+	reimu.get_parent().add_child(yin_yang)
+	
+	yin_yang.global_position = reimu.global_position
+	yin_yang.position -= yin_yang.size / 2.0
+
+	yin_yang.z_as_relative = false
+	yin_yang.z_index = 4090
+
+	sprite.z_as_relative = false
+	sprite.z_index = 4091
+
+	yin_yang.material = yin_yang.material.duplicate()
+	material_yin_yang = yin_yang.material as ShaderMaterial
+
+	material_yin_yang.set_shader_parameter("rect_size", yin_yang.size)
+	material_yin_yang.set_shader_parameter("progress", 0.25)
+	material_yin_yang.set_shader_parameter("opacity", 1.0)
+	material_yin_yang.set_shader_parameter("rotation", 0.0)
+
+func _criar_circulo_magico() -> void:
+	circulo_magico = CENA_CIRCULO_MAGICO.instantiate()
+	circulo_magico.size = Vector2(1100, 1100)
+	reimu.get_parent().add_child(circulo_magico)
+
+	circulo_magico.global_position = reimu.global_position
+	circulo_magico.position -= circulo_magico.size / 2.0
+
+	circulo_magico.z_as_relative = false
+	circulo_magico.z_index = 4090
+
+	circulo_magico.material = circulo_magico.material.duplicate()
+	material_circulo = circulo_magico.material as ShaderMaterial
+
+	material_circulo.set_shader_parameter(
+		"rect_size",
+		circulo_magico.size
+	)
+	material_circulo.set_shader_parameter("rotation", 0.0)
+	material_circulo.set_shader_parameter("rotation_externa", 0.0)
+	material_circulo.set_shader_parameter("rotation_intermediaria", 0.0)
+	material_circulo.set_shader_parameter("opacity", 1.0)
+
+func _animar_yin_yang() -> void:
+	var tween := create_tween().set_parallel(true)
+
+	tween.tween_method(
+		func(valor: float):
+			material_yin_yang.set_shader_parameter("progress", valor),
+		0.0,
+		0.25,
+		1.2
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	tween.tween_method(
+		func(valor: float):
+			material_yin_yang.set_shader_parameter("opacity", valor),
+		0.0,
+		0.7,
+		1.2
+	)
+
+func _acelerar_circulo_magico() -> void:
+	var tween := create_tween().set_parallel(true)
+
+	tween.tween_property(
+		self,
+		"velocidade_externa",
+		VELOCIDADE_MAX_EXTERNA,
+		DURACAO_ACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		self,
+		"velocidade_intermediaria",
+		VELOCIDADE_MAX_INTERMEDIARIA,
+		DURACAO_ACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		self,
+		"velocidade_central",
+		VELOCIDADE_MAX_CENTRAL,
+		DURACAO_ACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func _desacelerar_circulo_magico() -> Tween:
+	var tween := create_tween().set_parallel(true)
+
+	tween.tween_property(
+		self,
+		"velocidade_externa",
+		0.0,
+		DURACAO_DESACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		self,
+		"velocidade_intermediaria",
+		0.0,
+		DURACAO_DESACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		self,
+		"velocidade_central",
+		0.0,
+		DURACAO_DESACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	var opacidade_atual: float = material_circulo.get_shader_parameter("opacity")
+
+	tween.tween_method(
+		func(valor: float):
+			material_circulo.set_shader_parameter("opacity", valor),
+		opacidade_atual,
+		0.0,
+		DURACAO_DESACELERACAO
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+	return tween
+
+func _criar_clarao() -> void:
+	var clarao := ColorRect.new()
+	clarao.color = Color.WHITE
+	clarao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clarao.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	clarao.z_as_relative = false
+	clarao.z_index = 4093
+
+	var camada := CanvasLayer.new()
+	camada.layer = 10
+	add_child(camada)
+	camada.add_child(clarao)
+
+	clarao.modulate.a = 0.0
+
+	var tween := create_tween()
+	tween.tween_property(clarao, "modulate:a", 0.85, 0.06)
+	tween.tween_property(clarao, "modulate:a", 0.0, 0.35)
+
+	await tween.finished
+	camada.queue_free()
+
+func _iniciar_tremor() -> void:
+	offset_original = camera.offset
+	tempo_tremor = 0.0
+	tremor_ativo = true
 
 func _criar_sobreposicao() -> void:
 	sobreposicao = ColorRect.new()
@@ -215,8 +518,16 @@ func _aplicar_dano_spell() -> void:
 
 
 func _finalizar_spell_card() -> void:
+	_animar_explosao()
 	# Restaura câmera, iluminação e imagem simultaneamente.
 	var tween_final := create_tween().set_parallel(true)
+	
+	tween_final.tween_property(
+	particulas,
+	"modulate:a",
+	0.0,
+	0.8
+).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	tween_final.tween_property(
 		camera,
@@ -238,6 +549,14 @@ func _finalizar_spell_card() -> void:
 		Color(1, 1, 1, 0),
 		0.6
 	)
+	
+	if musica:
+		tween_final.tween_property(
+			musica,
+			"volume_db",
+			volume_original,
+			0.8
+		).set_trans(Tween.TRANS_SINE)
 
 	# Espera toda a restauração visual terminar.
 	await tween_final.finished
@@ -247,23 +566,40 @@ func _finalizar_spell_card() -> void:
 
 	# Inicia a animação final.
 	reimu.estadoAnimacao = reimu.EstadoAnim.SPELL_E
+
 	sprite.sprite_frames.set_animation_loop("spell_e", false)
 	sprite.play("spell_e")
+	yin_yang.desacelerando = true
+	
+	var tween_circulo := _desacelerar_circulo_magico()
+	var tween_yin_yang := create_tween()
+
+	var opacidade_atual: float = material_yin_yang.get_shader_parameter("opacity")
+
+	tween_yin_yang.tween_method(
+		func(valor: float):
+			material_yin_yang.set_shader_parameter("opacity", valor),
+		opacidade_atual,
+		0.0,
+		1.0
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 	# A magia elimina os inimigos.
 	_aplicar_dano_spell()
 
 	# Espera a animação final terminar.
 	await sprite.animation_finished
-
+	# Libera o jogador somente depois que tudo desapareceu.
+	concluida.emit()
+	# Espera os efeitos mágicos desaparecerem completamente.
+	await tween_yin_yang.finished
+	await tween_circulo.finished
 	# Restaura a ordem de desenho original da Reimu.
 	sprite.z_index = z_index_original
 	sprite.z_as_relative = z_relativo_original
-
 	# Remove os elementos visuais da apresentação.
 	camada_imagem.queue_free()
 	sobreposicao.queue_free()
-
-	# Libera o jogador.
-	concluida.emit()
+	circulo_magico.queue_free()
+	yin_yang.queue_free()
 	queue_free()

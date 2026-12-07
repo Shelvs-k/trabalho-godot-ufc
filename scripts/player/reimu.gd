@@ -151,7 +151,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.y = 0.0
 		return
-
 	var currentAnim: String
 	var direction = 0.0
 	if not controles_bloqueados:
@@ -471,10 +470,10 @@ func _tentar_ativar_spell_card() -> void:
 
 
 func _ao_spell_card_concluida() -> void:
-	estadoAnimacao = EstadoAnim.IDLE
 	spell_card_ativa = false
 	invulneravel = true
 	tempo_invulneravel = maxf(tempo_invulneravel, 3.0)
+	estadoAnimacao = EstadoAnim.IDLE
 
 
 func _limite_inferior_resgate() -> float:

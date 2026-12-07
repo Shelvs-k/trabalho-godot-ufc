@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b5ibpyspyovp7"]
+
+[ext_resource type="Shader" uid="uid://deqag0x28ysa0" path="res://shaders/player/circulo_magico.gdshader" id="1_86gwp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4ws8"]
+shader = ExtResource("1_86gwp")
+shader_parameter/rect_size = Vector2(900, 900)
+shader_parameter/rotation = 0.0
+shader_parameter/rotation_externa = 0.0
+shader_parameter/rotation_intermediaria = 0.0
+shader_parameter/opacity = 1.0
+shader_parameter/pulse_speed = 5.0
+shader_parameter/pulse_strength = 0.2000000095
+shader_parameter/glow_strength = 1.0
+shader_parameter/glow_radius = 0.10000000149012
+
+[node name="CirculoMagico" type="ColorRect" unique_id=309211727]
+material = SubResource("ShaderMaterial_h4ws8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1020.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
