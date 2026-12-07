@@ -110,7 +110,7 @@ func _animar_explosao() -> void:
 			),
 		0.0,
 		1.0,
-		0.9
+		0.7
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween.tween_property(
@@ -518,7 +518,6 @@ func _aplicar_dano_spell() -> void:
 
 
 func _finalizar_spell_card() -> void:
-	_animar_explosao()
 	# Restaura câmera, iluminação e imagem simultaneamente.
 	var tween_final := create_tween().set_parallel(true)
 	
@@ -557,7 +556,6 @@ func _finalizar_spell_card() -> void:
 			volume_original,
 			0.8
 		).set_trans(Tween.TRANS_SINE)
-
 	# Espera toda a restauração visual terminar.
 	await tween_final.finished
 
@@ -585,6 +583,7 @@ func _finalizar_spell_card() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 	# A magia elimina os inimigos.
+	_animar_explosao()
 	_aplicar_dano_spell()
 
 	# Espera a animação final terminar.
