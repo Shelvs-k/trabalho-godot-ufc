@@ -35,6 +35,8 @@ const VELOCIDADE_MAX_CENTRAL := 1.2
 const DURACAO_ACELERACAO := 2.0
 const DURACAO_DESACELERACAO := 1.0
 
+var titulo_spell: Label
+var feixe_spell: ColorRect
 var yin_yang: ColorRect
 var material_yin_yang: ShaderMaterial
 var circulo_magico: ColorRect
@@ -201,7 +203,7 @@ func _iniciar_preparacao() -> void:
 	sobreposicao,
 	"color",
 	Color(0, 0, 0, 0.8),
-	0.25
+	0.8
 ).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	if musica:
@@ -279,7 +281,7 @@ func _exibir_imagem_spell() -> void:
 	imagem_spell.size = tamanho * 1.1
 
 	# Transparência inicial de 75%.
-	imagem_spell.modulate = Color(1, 1, 1, 0.85)
+	imagem_spell.modulate = Color(1, 1, 1, 0.0)
 
 	var tamanho_tela := get_viewport().get_visible_rect().size
 
@@ -297,14 +299,78 @@ func _exibir_imagem_spell() -> void:
 
 	camada_imagem.add_child(imagem_spell)
 
-	var tween := create_tween()
+	titulo_spell = Label.new()
+	titulo_spell.text = 'Spirit Sign "Fantasy Seal"'
+
+	titulo_spell.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo_spell.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	titulo_spell.add_theme_font_size_override("font_size", 32)
+	titulo_spell.add_theme_constant_override("outline_size", 9)
+
+	titulo_spell.size = Vector2(650, 80)
+	titulo_spell.position = Vector2(
+		tamanho_tela.x * 0.25 + tamanho.x * 0.85,
+		posicao_final.y + tamanho.y * 0.85
+	)
+	
+	titulo_spell.modulate.a = 0.0
+
+	var tween_titulo := create_tween()
+
+	tween_titulo.tween_property(
+		titulo_spell,
+		"modulate:a",
+		1.0,
+		0.6
+	)
+	
+	feixe_spell = ColorRect.new()
+	feixe_spell.color = Color.WHITE
+	feixe_spell.size = Vector2(0, 12)
+
+	var material_feixe := ShaderMaterial.new()
+	material_feixe.shader = load("res://shaders/player/feixe_spell.gdshader")
+	feixe_spell.material = material_feixe
+	var posicao_final_feixe := titulo_spell.position + Vector2(-25, 34)
+	feixe_spell.position = posicao_final_feixe + Vector2(350, 0)
+
+	camada_imagem.add_child(feixe_spell)
+
+	var tween_feixe := create_tween()
+	tween_feixe.set_parallel(true)
+
+	tween_feixe.tween_property(
+		feixe_spell,
+		"size:x",
+		700.0,
+		0.5
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	tween_feixe.tween_property(
+		feixe_spell,
+		"position:x",
+		posicao_final_feixe.x,
+		0.5
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	camada_imagem.add_child(titulo_spell)
+
+	var tween := create_tween().set_parallel(true)
 
 	tween.tween_property(
 		imagem_spell,
 		"position",
 		posicao_final,
 		0.7
-	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	
+	tween.tween_property(
+		imagem_spell,
+		"modulate:a",
+		0.75,
+		0.7
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 func _criar_yin_yang() -> void:
 	yin_yang = CENA_YIN_YANG.instantiate()
@@ -547,6 +613,20 @@ func _finalizar_spell_card() -> void:
 		"modulate",
 		Color(1, 1, 1, 0),
 		0.6
+	)
+	
+	tween_final.tween_property(
+		titulo_spell,
+		"modulate:a",
+		0.0,
+		0.5
+	)
+	
+	tween_final.tween_property(
+		feixe_spell,
+		"modulate:a",
+		0.0,
+		0.5
 	)
 	
 	if musica:
