@@ -3,7 +3,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform vec2 rect_size = vec2(1920.0, 1080.0);
-uniform float progress : hint_range(0.0, 1.0) = 0.0;
+uniform float progress : hint_range(0.0, 2.0) = 0.0;
 uniform float rotation : hint_range(-6.28318, 6.28318) = 0.0;
 uniform float opacity : hint_range(0.0, 1.0) = 1.0;
 

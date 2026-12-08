@@ -41,7 +41,7 @@ func fechar(duracao: float = 1.0) -> void:
 	tween.tween_method(
 		func(valor: float):
 			color_rect.material.set_shader_parameter("progress", valor),
-		0.2, 1.0, duracao
+		0.2, 2.0, duracao
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 	tween.tween_method(
@@ -58,7 +58,7 @@ func abrir(duracao: float = 1.0) -> void:
 
 	tween = create_tween()
 
-	color_rect.material.set_shader_parameter("progress", 1.0)
+	color_rect.material.set_shader_parameter("progress", 2.0)
 	color_rect.material.set_shader_parameter("opacity", 1.0)
 	color_rect.material.set_shader_parameter("rotation", 0.0)
 
@@ -68,7 +68,7 @@ func abrir(duracao: float = 1.0) -> void:
 	tween.tween_method(
 		func(valor: float):
 			color_rect.material.set_shader_parameter("progress", valor),
-		1.0, 0.2, duracao
+		2.0, 0.2, duracao
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 	tween.tween_method(

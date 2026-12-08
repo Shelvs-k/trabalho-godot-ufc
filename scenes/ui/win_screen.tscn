@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://v566thvjbae5" path="res://scripts/ui/win_screen.gd" id="1_xl2x5"]
 [ext_resource type="Texture2D" uid="uid://8cpuhx6ynstg" path="res://images/Win Screen/winscreen.png" id="2_xl2x5"]
 [ext_resource type="AudioStream" uid="uid://6a6i44w4y8s1" path="res://audio/BGM/GameOver/[Touhou 10] Player's Score (Recreation) - Artifex.mp3" id="3_viy0t"]
+[ext_resource type="PackedScene" uid="uid://cu07hcg3clwdw" path="res://scenes/ui/botao_menu.tscn" id="4_rc6je"]
 
 [node name="WinScreen" type="Control" unique_id=173866592]
 layout_mode = 3
@@ -43,15 +44,13 @@ grow_horizontal = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="NovoJogo" type="Button" parent="Botoes" unique_id=2143130186]
-custom_minimum_size = Vector2(360, 60)
+[node name="NovoJogo" parent="Botoes" unique_id=194136420 instance=ExtResource("4_rc6je")]
 layout_mode = 2
-text = "NOVO JOGO"
+texto = "NOVO JOGO"
 
-[node name="Creditos" type="Button" parent="Botoes" unique_id=121184862]
-custom_minimum_size = Vector2(360, 60)
+[node name="Creditos" parent="Botoes" unique_id=1653787577 instance=ExtResource("4_rc6je")]
 layout_mode = 2
-text = "CRÉDITOS"
+texto = "CRÉDITOS"
 
 [node name="PainelCreditos" type="PanelContainer" parent="." unique_id=1852081003]
 visible = false
@@ -84,7 +83,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Fechar" type="Button" parent="PainelCreditos/Conteudo" unique_id=133896104]
-custom_minimum_size = Vector2(0, 50)
+[node name="Fechar" parent="PainelCreditos/Conteudo" unique_id=1282573247 instance=ExtResource("4_rc6je")]
 layout_mode = 2
-text = "VOLTAR"
+texto = "VOLTAR"

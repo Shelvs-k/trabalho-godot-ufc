@@ -12,9 +12,25 @@ const ARQUIVO_CREDITOS: String = "res://creditos.txt"
 @onready var botao_fechar: Button = $PainelCreditos/Conteudo/Fechar
 
 func _ready() -> void:
-	botao_novo_jogo.pressed.connect(_novo_jogo)
-	botao_creditos.pressed.connect(_mostrar_creditos)
-	botao_fechar.pressed.connect(_fechar_creditos)
+	botao_novo_jogo.botao_pressionado.connect(_novo_jogo)
+	botao_novo_jogo.pressed.connect(bloquear_botoes)
+	botao_creditos.botao_pressionado.connect(_mostrar_creditos)
+	botao_creditos.pressed.connect(bloquear_botoes)
+	botao_fechar.botao_pressionado.connect(_fechar_creditos)
+	botao_fechar.pressed.connect(desbloquear_botoes)
+
+func limpar_foco() -> void:
+	var botao_atual = get_viewport().gui_get_focus_owner()
+	if botao_atual:
+		botao_atual.release_focus()
+
+func bloquear_botoes() -> void:
+	$"Botoes/NovoJogo".disabled = true
+	$"Botoes/Creditos".disabled = true
+
+func desbloquear_botoes() -> void:
+	$"Botoes/NovoJogo".disabled = false
+	$"Botoes/Creditos".disabled = false
 
 func _novo_jogo() -> void:
 	GameManager.reiniciar_jogo()
@@ -30,12 +46,13 @@ func _mostrar_creditos() -> void:
 		texto_creditos.text = arquivo.get_as_text()
 		arquivo.close()
 
+	limpar_foco()
+
 	botoes.visible = false
 	painel_creditos.visible = true
-	botao_fechar.grab_focus()
-
 
 func _fechar_creditos() -> void:
+	limpar_foco()
+
 	painel_creditos.visible = false
 	botoes.visible = true
-	botao_creditos.grab_focus()

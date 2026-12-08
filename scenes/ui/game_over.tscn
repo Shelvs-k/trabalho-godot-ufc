@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://6a6i44w4y8s1" path="res://audio/BGM/GameOver/[Touhou 10] Player's Score (Recreation) - Artifex.mp3" id="2_fu4wh"]
 [ext_resource type="Texture2D" uid="uid://cwocdlcuval5d" path="res://images/Game Over/gameover_screen.png" id="2_x6o8e"]
 [ext_resource type="Script" uid="uid://c5co6te3hbgeo" path="res://scripts/ui/game_over.gd" id="3_script"]
+[ext_resource type="PackedScene" uid="uid://cu07hcg3clwdw" path="res://scenes/ui/botao_menu.tscn" id="4_vfrx6"]
 
 [node name="GameOver" type="Control" unique_id=173866592]
 layout_mode = 3
@@ -43,20 +44,17 @@ grow_horizontal = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="Continuar" type="Button" parent="Botoes" unique_id=1792110522]
-custom_minimum_size = Vector2(360, 60)
+[node name="Continuar" parent="Botoes" unique_id=194136420 instance=ExtResource("4_vfrx6")]
 layout_mode = 2
-text = "CONTINUAR"
+texto = "CONTINUAR"
 
-[node name="NovoJogo" type="Button" parent="Botoes" unique_id=2143130186]
-custom_minimum_size = Vector2(360, 60)
+[node name="NovoJogo" parent="Botoes" unique_id=1804602485 instance=ExtResource("4_vfrx6")]
 layout_mode = 2
-text = "NOVO JOGO"
+texto = "NOVO JOGO"
 
-[node name="Creditos" type="Button" parent="Botoes" unique_id=121184862]
-custom_minimum_size = Vector2(360, 60)
+[node name="Creditos" parent="Botoes" unique_id=1951637188 instance=ExtResource("4_vfrx6")]
 layout_mode = 2
-text = "CRÉDITOS"
+texto = "CRÉDITOS"
 
 [node name="PainelCreditos" type="PanelContainer" parent="." unique_id=1852081003]
 visible = false
@@ -89,7 +87,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Fechar" type="Button" parent="PainelCreditos/Conteudo" unique_id=133896104]
-custom_minimum_size = Vector2(0, 50)
+[node name="Fechar" parent="PainelCreditos/Conteudo" unique_id=1123526885 instance=ExtResource("4_vfrx6")]
 layout_mode = 2
-text = "VOLTAR"
+texto = "VOLTAR"

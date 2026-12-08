@@ -3,8 +3,7 @@
 [ext_resource type="Script" uid="uid://c6gmrscbksg3h" path="res://scripts/ui/main_menu.gd" id="1_1g8jr"]
 [ext_resource type="Texture2D" uid="uid://of1u7afrnugm" path="res://images/Start Menu/main-menu.png" id="1_sl1te"]
 [ext_resource type="AudioStream" uid="uid://ccsscnlvc88we" path="res://audio/BGM/Main Menu/The Space Shrine Maiden Appears.mp3" id="2_fe2o3"]
-[ext_resource type="AudioStream" uid="uid://pmftobuvgoxh" path="res://audio/SFX/confirm-sfx.mp3" id="4_x2yvf"]
-[ext_resource type="AudioStream" uid="uid://crtoqd1d4u0ni" path="res://audio/SFX/select-sfx.mp3" id="5_uhagc"]
+[ext_resource type="PackedScene" uid="uid://cu07hcg3clwdw" path="res://scenes/ui/botao_menu.tscn" id="3_uhagc"]
 
 [sub_resource type="Animation" id="Animation_fe2o3"]
 length = 0.001
@@ -67,30 +66,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("InterfaceMenu/Botões/Jogar:disabled")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("InterfaceMenu/Botões/Sair:disabled")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_1g8jr"]
@@ -155,30 +130,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("InterfaceMenu/Botões/Jogar:disabled")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 12.974048),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("InterfaceMenu/Botões/Sair:disabled")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 12.974048),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m1kxf"]
@@ -280,22 +231,20 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="Jogar" type="Button" parent="InterfaceMenu/Botões" unique_id=1221448374]
+[node name="Jogar" parent="InterfaceMenu/Botões" unique_id=194136420 instance=ExtResource("3_uhagc")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 54
-disabled = true
-text = "Jogar"
+texto = "Jogar"
+tamanho_fonte = 54
 
-[node name="Configurações" type="Button" parent="InterfaceMenu/Botões" unique_id=1829789672]
+[node name="Configurações" parent="InterfaceMenu/Botões" unique_id=1642716699 instance=ExtResource("3_uhagc")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 54
-text = "Configurações"
+texto = "Configurações"
+tamanho_fonte = 54
 
-[node name="Sair" type="Button" parent="InterfaceMenu/Botões" unique_id=1228620811]
+[node name="Sair" parent="InterfaceMenu/Botões" unique_id=1649699800 instance=ExtResource("3_uhagc")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 54
-disabled = true
-text = "Sair"
+texto = "Sair"
+tamanho_fonte = 54
 
 [node name="Menu Inicial" type="AudioStreamPlayer" parent="." unique_id=1397113366]
 stream = ExtResource("2_fe2o3")
@@ -305,19 +254,6 @@ bus = &"Music"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440637068]
 libraries/ = SubResource("AnimationLibrary_m1kxf")
 
-[node name="SomClique" type="AudioStreamPlayer" parent="." unique_id=1389048924]
-stream = ExtResource("4_x2yvf")
-volume_db = 5.0
-bus = &"SFX"
-
-[node name="SomHover" type="AudioStreamPlayer" parent="." unique_id=1690731812]
-stream = ExtResource("5_uhagc")
-volume_db = 5.0
-bus = &"SFX"
-
 [connection signal="mouse_entered" from="InterfaceMenu/Botões/Jogar" to="." method="_on_mouse_entered"]
-[connection signal="pressed" from="InterfaceMenu/Botões/Jogar" to="." method="_on_jogar_pressed"]
 [connection signal="mouse_entered" from="InterfaceMenu/Botões/Configurações" to="." method="_on_mouse_entered"]
-[connection signal="pressed" from="InterfaceMenu/Botões/Configurações" to="." method="_on_configurações_pressed"]
 [connection signal="mouse_entered" from="InterfaceMenu/Botões/Sair" to="." method="_on_mouse_entered"]
-[connection signal="pressed" from="InterfaceMenu/Botões/Sair" to="." method="_on_sair_pressed"]

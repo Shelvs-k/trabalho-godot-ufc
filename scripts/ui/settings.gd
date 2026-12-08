@@ -22,7 +22,8 @@ func _ready() -> void:
 	botao_voltar.disabled = true
 	botao_controles.visible = false
 	botao_controles.disabled = true
-	botao_controles.pressed.connect(abrir_controles)
+	botao_controles.botao_pressionado.connect(abrir_controles)
+	botao_controles.pressed.connect(bloquear_botoes)
 	carregar_volumes()
 
 	volume_master.value_changed.connect(
@@ -37,7 +38,8 @@ func _ready() -> void:
 		func(valor): alterar_volume("SFX", valor)
 	)
 
-	botao_voltar.pressed.connect(voltar_menu)
+	botao_voltar.botao_pressionado.connect(voltar_menu)
+	botao_voltar.pressed.connect(bloquear_botoes)
 
 	anim.play("abrir")
 	await anim.animation_finished
@@ -52,6 +54,13 @@ func carregar_volumes() -> void:
 	volume_music.value = obter_volume("Music")
 	volume_sfx.value = obter_volume("SFX")
 
+func bloquear_botoes() -> void:
+	$"Botões/Voltar".disabled = true
+	$"Botões/Controles".disabled = true
+
+func desbloquear_botoes() -> void:
+	$"Botões/Voltar".disabled = false
+	$"Botões/Controles".disabled = false
 
 func obter_volume(nome_bus: String) -> float:
 	var indice = AudioServer.get_bus_index(nome_bus)
@@ -83,6 +92,7 @@ func abrir_controles() -> void:
 	add_child(controles)
 
 func fechar_controles() -> void:
+	desbloquear_botoes()
 	var tween = create_tween()
 	tween.set_parallel(true)
 	tween.tween_property($Volume, "modulate:a", 1, 1)
