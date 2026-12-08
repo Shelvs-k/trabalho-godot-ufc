@@ -663,6 +663,7 @@ func _finalizar_spell_card() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
 	# A magia elimina os inimigos.
+	$SomExplosao.play()
 	_animar_explosao()
 	_aplicar_dano_spell()
 

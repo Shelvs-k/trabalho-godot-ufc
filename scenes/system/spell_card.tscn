@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b5kdr4ns8724g" path="res://scripts/player/spell_card.gd" id="1_spell"]
 [ext_resource type="AudioStream" uid="uid://nf4jgnr4cagh" path="res://audio/SFX/spellcard-warning-sfx.mp3" id="2_warning"]
 [ext_resource type="Shader" uid="uid://brxcgu4e366hj" path="res://shaders/player/spell_card.gdshader" id="3_dissy"]
+[ext_resource type="AudioStream" uid="uid://bpk7ixspm8cpp" path="res://audio/SFX/spell_expansion-sfx.wav" id="3_thn0x"]
 [ext_resource type="Shader" uid="uid://cv26btdc1ik3l" path="res://shaders/player/absorcao.gdshader" id="4_srpjx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3xm7q"]
@@ -29,6 +30,10 @@ script = ExtResource("1_spell")
 
 [node name="SomAtivacao" type="AudioStreamPlayer" parent="." unique_id=1874156933]
 stream = ExtResource("2_warning")
+bus = &"SFX"
+
+[node name="SomExplosao" type="AudioStreamPlayer" parent="." unique_id=364999375]
+stream = ExtResource("3_thn0x")
 bus = &"SFX"
 
 [node name="CamadaVisual" type="Control" parent="." unique_id=1432406099]
