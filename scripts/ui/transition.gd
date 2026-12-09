@@ -6,6 +6,7 @@ var tween: Tween
 
 func _ready() -> void:
 	color_rect.material.set_shader_parameter("rect_size", color_rect.size)
+	layer = 20
 
 func fechar(duracao: float = 1.0) -> void:
 	if tween and tween.is_running():
@@ -109,5 +110,7 @@ func trocar_cena(caminho: String) -> void:
 		return
 	# Aguarda a nova cena ser carregada.
 	await get_tree().scene_changed
+	if get_tree().paused:
+		get_tree().paused = false
 	# Revela a nova cena.
 	await abrir()

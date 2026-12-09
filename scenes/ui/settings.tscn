@@ -3,9 +3,10 @@
 [ext_resource type="Shader" uid="uid://i8c70b6ex1pg" path="res://shaders/ui/settings.gdshader" id="1_7pacj"]
 [ext_resource type="Script" uid="uid://b5kgh6sq87n6j" path="res://scripts/ui/settings.gd" id="1_h175o"]
 [ext_resource type="Texture2D" uid="uid://of1u7afrnugm" path="res://images/Start Menu/main-menu.png" id="2_h175o"]
+[ext_resource type="FontFile" uid="uid://c3c5jx35fgmhw" path="res://fonts/upheaval/upheavtt.ttf" id="4_ncfhn"]
 [ext_resource type="PackedScene" uid="uid://cu07hcg3clwdw" path="res://scenes/ui/botao_menu.tscn" id="4_ptynm"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mti6b"]
 shader = ExtResource("1_7pacj")
 shader_parameter/blur_radius = 0.0
 shader_parameter/samples = 5
@@ -188,9 +189,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_h175o")
 
-[node name="Background" type="TextureRect" parent="." unique_id=2086487128]
-texture_filter = 1
-material = SubResource("ShaderMaterial_4kxuq")
+[node name="Background" type="TextureRect" parent="." unique_id=50404459]
+material = SubResource("ShaderMaterial_mti6b")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,6 +207,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 167.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_ncfhn")
 theme_override_font_sizes/font_size = 84
 text = "Configurações"
 horizontal_alignment = 1
@@ -231,6 +232,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Volume/Volume Master" unique_id=709172775]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ncfhn")
 theme_override_font_sizes/font_size = 64
 text = "Volume Master"
 horizontal_alignment = 1
@@ -245,6 +247,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Volume/Volume BGM" unique_id=1356089901]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ncfhn")
 theme_override_font_sizes/font_size = 64
 text = "Volume BGM"
 horizontal_alignment = 1
@@ -259,6 +262,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Volume/Volume SFX" unique_id=1690062608]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_ncfhn")
 theme_override_font_sizes/font_size = 64
 text = "Volume SFX"
 horizontal_alignment = 1

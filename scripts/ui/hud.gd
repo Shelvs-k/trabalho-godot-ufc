@@ -21,7 +21,9 @@ extends CanvasLayer
 	$Interface/Bombas/Bomba3,
 	$Interface/Bombas/Bomba4
 ]
+const PAUSE_MENU_SCENE = preload("res://scenes/ui/pause_menu.tscn")
 
+var menu_pausa
 var tween_mensagem: Tween
 
 var jogador: Node
@@ -30,6 +32,7 @@ var vida_anterior := -1
 var bombas_anteriores := -1
 
 func _ready() -> void:
+	layer = 10
 	jogador = get_tree().get_first_node_in_group("player")
 	GameManager.pontuacao_alterada.connect(_atualizar_pontuacao)
 	_atualizar_pontuacao(GameManager.pontuacao)
@@ -37,10 +40,12 @@ func _ready() -> void:
 	_atualizar_vidas(GameManager.vidas)
 	GameManager.bombas_alteradas.connect(_atualizar_bombas)
 	_atualizar_bombas(GameManager.bombas)
-
 	GameManager.poder_alterado.connect(_atualizar_poder)
 	_atualizar_poder(GameManager.poder)
 	GameManager.mensagem_item.connect(_mostrar_mensagem_item)
+	menu_pausa = PAUSE_MENU_SCENE.instantiate()
+	add_child(menu_pausa)
+	menu_pausa.z_index = 100
 	if jogador == null:
 		push_warning("HUD: nenhum jogador foi encontrado no grupo 'player'.")
 		return

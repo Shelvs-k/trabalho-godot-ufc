@@ -8,8 +8,10 @@ signal controles_fechados
 var fechando: bool = false
 
 func _ready() -> void:
+	modulate.a = 0.0
 	anim.play("abrir")
-	self_modulate.a = 1.0
+	await get_tree().process_frame
+	modulate.a = 1.0
 	botao_voltar.botao_pressionado.connect(voltar_menu)
 
 

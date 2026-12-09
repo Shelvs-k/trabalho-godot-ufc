@@ -4,12 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dxtll41f63y0p" path="res://sprites/environment/HUD/heart.png" id="2_hqnrr"]
 [ext_resource type="Texture2D" uid="uid://87vm5gnsblyx" path="res://sprites/environment/HUD/star.png" id="3_8qguk"]
 [ext_resource type="Shader" uid="uid://bqgevatebsush" path="res://shaders/ui/hud.gdshader" id="3_bo48s"]
+[ext_resource type="FontFile" uid="uid://c3c5jx35fgmhw" path="res://fonts/upheaval/upheavtt.ttf" id="3_gss2c"]
 [ext_resource type="Texture2D" uid="uid://8yaxvevvi6h2" path="res://sprites/environment/HUD/power.png" id="4_oj5la"]
 [ext_resource type="Texture2D" uid="uid://c5poutbdw73st" path="res://sprites/environment/HUD/points.png" id="5_gss2c"]
-
-[sub_resource type="SystemFont" id="SystemFont_bo48s"]
-subpixel_positioning = 0
-multichannel_signed_distance_field = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxuq"]
 shader = ExtResource("3_bo48s")
@@ -66,6 +63,7 @@ expand_mode = 2
 
 [node name="Vidas" type="Label" parent="Interface/HP" unique_id=80135210]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gss2c")
 theme_override_font_sizes/font_size = 32
 
 [node name="Bombas" type="HBoxContainer" parent="Interface" unique_id=910077626]
@@ -114,7 +112,7 @@ stretch_mode = 5
 
 [node name="Valor" type="Label" parent="Interface/Power" unique_id=845631534]
 layout_mode = 2
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
+theme_override_fonts/font = ExtResource("3_gss2c")
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 2
 
@@ -135,7 +133,7 @@ stretch_mode = 5
 
 [node name="Valor" type="Label" parent="Interface/Points" unique_id=849852340]
 layout_mode = 2
-theme_override_fonts/font = SubResource("SystemFont_bo48s")
+theme_override_fonts/font = ExtResource("3_gss2c")
 theme_override_font_sizes/font_size = 36
 horizontal_alignment = 2
 
@@ -155,6 +153,7 @@ stretch_mode = 5
 
 [node name="TextoItem" type="Label" parent="MensagemItem" unique_id=204992308]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_gss2c")
 theme_override_font_sizes/font_size = 32
 
 [node name="VinhetaVidaBaixa" type="ColorRect" parent="." unique_id=1589827389]

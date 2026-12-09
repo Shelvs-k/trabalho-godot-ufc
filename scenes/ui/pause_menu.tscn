@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cv6ogcwh11xq2"]
+
+[ext_resource type="FontFile" uid="uid://c3c5jx35fgmhw" path="res://fonts/upheaval/upheavtt.ttf" id="1_0lmf7"]
+[ext_resource type="PackedScene" uid="uid://cu07hcg3clwdw" path="res://scenes/ui/botao_menu.tscn" id="1_6tw0m"]
+[ext_resource type="Script" uid="uid://bt6nacb8cehd5" path="res://scripts/ui/pause_menu.gd" id="1_f6eus"]
+
+[node name="MenuPausa" type="Control" unique_id=405243635]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f6eus")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=237256639]
+modulate = Color(1, 1, 1, 0.49019608)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Conteudo" type="VBoxContainer" parent="." unique_id=913350007]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -260.0
+offset_right = 650.0
+offset_bottom = 240.0
+grow_vertical = 2
+theme_override_constants/separation = 35
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Conteudo" unique_id=1140419442]
+layout_mode = 2
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("1_0lmf7")
+theme_override_font_sizes/font_size = 64
+text = "JOGO PAUSADO"
+horizontal_alignment = 1
+
+[node name="Botoes" type="VBoxContainer" parent="Conteudo" unique_id=248711955]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Continuar" parent="Conteudo/Botoes" unique_id=194136420 instance=ExtResource("1_6tw0m")]
+layout_mode = 2
+texto = "Continuar"
+tamanho_fonte = 42
+
+[node name="Configuracoes" parent="Conteudo/Botoes" unique_id=437172097 instance=ExtResource("1_6tw0m")]
+layout_mode = 2
+texto = "Configurações"
+tamanho_fonte = 42
+
+[node name="MenuPrincipal" parent="Conteudo/Botoes" unique_id=987381688 instance=ExtResource("1_6tw0m")]
+layout_mode = 2
+texto = "Menu Principal"
+tamanho_fonte = 42

@@ -11,6 +11,7 @@ shader_parameter/rotation = 0.0
 shader_parameter/opacity = 1.0
 
 [node name="Transição" type="CanvasLayer" unique_id=433599745]
+process_mode = 3
 script = ExtResource("1_jpjvg")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1292683279]

@@ -32,15 +32,16 @@ autoplay = true
 bus = &"Music"
 
 [node name="Botoes" type="VBoxContainer" parent="." unique_id=491996343]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 0.72
 anchor_right = 0.5
 anchor_bottom = 0.72
 offset_left = -180.0
+offset_top = -47.600037
 offset_right = 180.0
 offset_bottom = 234.0
-grow_horizontal = 2
 theme_override_constants/separation = 18
 alignment = 1
 
@@ -51,6 +52,10 @@ texto = "NOVO JOGO"
 [node name="Creditos" parent="Botoes" unique_id=1653787577 instance=ExtResource("4_rc6je")]
 layout_mode = 2
 texto = "CRÉDITOS"
+
+[node name="Menu Inicial" parent="Botoes" unique_id=555154073 instance=ExtResource("4_rc6je")]
+layout_mode = 2
+texto = "VOLTAR PARA MENU"
 
 [node name="PainelCreditos" type="PanelContainer" parent="." unique_id=1852081003]
 visible = false
