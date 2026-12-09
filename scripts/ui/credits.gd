@@ -39,7 +39,7 @@ func iniciar_creditos() -> void:
 		credits,
 		"position",
 		Vector2(credits.position.x, -tamanho * 1.2),
-		60.0
+		46.0
 	)
 	await tween.finished
 	await Transition.trocar_cena("res://scenes/ui/win_screen.tscn")

@@ -1,5 +1,5 @@
 Jogo - Shelvs-Dev
-Touhou Project = Team Shanghai Alice (ZUN)
+Touhou Project - Team Shanghai Alice (ZUN)
 Scripts - Codex
 Tools - Gemini
 
@@ -13,7 +13,7 @@ SFX:
 	Ataques e dano - Touhou Kobuto V
 	Itens, Powerup, Spell Card, Menu e Coleta - Touhou Project
 
-# Sprites
+Sprites
 Reimu - Twilight Frontier
 HUD - BDragon1727
 Monstros - MonoPixelArt
