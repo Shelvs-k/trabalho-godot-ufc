@@ -283,7 +283,7 @@ func _exibir_imagem_spell() -> void:
 	# Transparência inicial de 75%.
 	imagem_spell.modulate = Color(1, 1, 1, 0.0)
 
-	var tamanho_tela := get_viewport().get_visible_rect().size
+	var tamanho_tela := get_viewport_rect().size
 
 	# Centro horizontal em 25% da largura da tela.
 	var posicao_final := Vector2(

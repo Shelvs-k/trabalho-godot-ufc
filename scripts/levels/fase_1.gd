@@ -57,6 +57,7 @@ func _ready() -> void:
 	posicao_camera_original = camera.position
 	escala_tempo_original = Engine.time_scale
 
+	GameManager.reiniciar_jogo()
 	_criar_barreira_esquerda()
 	_criar_jogador_musica_batalha()
 	_criar_som_morte_boss()
